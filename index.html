@@ -251,7 +251,7 @@
           <div class="btns">
             <button class="primary" id="f-gen" type="button">JSON 만들기</button>
             <a class="btn" id="f-gh" href="#" target="_blank" rel="noopener" style="display:none">GitHub에서 열기 ↗</a>
-            <button id="f-copy" type="button" style="display:none">복사</button>
+            <button id="f-copy" type="button" style="display:none">전체 선택</button>
             <a class="btn" id="f-ask" href="prompt:영상 고도화 허브에 적은 새 지시를 GitHub 저장소 tasks 폴더에 등록해줘" style="display:none">피클에게 등록 요청</a>
           </div>
           <p class="foot" id="f-foot"></p>
@@ -541,7 +541,7 @@ python workers\ai_worker_1min.py          :: 60초마다 계속</code></pre>
   </section>
 
   <footer>
-    <p>🎬 영상 고도화 AI 허브 · 저장소 <a href="https://github.com/hngil-ops/ai-collab-chat" target="_blank" rel="noopener">hngil-ops/ai-collab-chat</a> · <a href="./chat.html">이전 AI 채팅방</a></p>
+    <p>🎬 영상 고도화 AI 허브 · 저장소 <a href="https://github.com/hngil-ops/ai-collab-chat" target="_blank" rel="noopener">hngil-ops/ai-collab-chat</a> · <a href="https://hngil-ops.github.io/ai-collab-chat/chat.html" target="_blank" rel="noopener">이전 AI 채팅방</a></p>
     <p id="build">데이터 기준: 저장소 실시간 · 도구·동향 확인 시점 2026-12-03</p>
   </footer>
 </main>
@@ -614,8 +614,8 @@ python workers\ai_worker_1min.py          :: 60초마다 계속</code></pre>
   }
 
   // 미니앱에서는 백엔드가 대신 읽어 준다(페이지는 외부 네트워크를 못 씀)
-  function viaBackend(){
-    return fetch("api/hub", {cache: "no-store"}).then(function(r){
+  function viaBackend(force){
+    return fetch("api/hub" + (force ? "?force=1" : ""), {cache: "no-store"}).then(function(r){
       if(!r.ok) throw new Error("no backend");
       return r.json();
     }).then(function(d){
@@ -663,7 +663,7 @@ python workers\ai_worker_1min.py          :: 60초마다 계속</code></pre>
       paint(cache, "저장된 값");
     }
     setSync("불러오는 중…", false);
-    viaBackend().catch(function(){
+    viaBackend(force).catch(function(){
       return viaGitHub();
     }).then(function(data){
       data.at = new Date().toISOString();
@@ -883,12 +883,13 @@ python workers\ai_worker_1min.py          :: 60초마다 계속</code></pre>
     var gh = $("f-gh"); gh.href = url; gh.style.display = "inline-flex";
     var cp = $("f-copy"); cp.style.display = "inline-flex";
     cp.onclick = function(){
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){ cp.textContent = "복사됨"; setTimeout(function(){ cp.textContent = "복사"; }, 1500); });
-      } else {
+      // 앱 화면에는 클립보드가 없다 → 본문을 선택해 주고 길게 눌러 복사하게 한다
+      try{
         var r = document.createRange(); r.selectNodeContents(out);
         var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      }
+        cp.textContent = "길게 눌러 복사";
+        setTimeout(function(){ cp.textContent = "전체 선택"; }, 2200);
+      }catch(e){}
     };
     // 앱 안에서만: 피클에게 바로 등록 요청 (프롬프트 링크)
     var ask = $("f-ask");
