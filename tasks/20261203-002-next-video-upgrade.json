@@ -8,7 +8,7 @@
     "gemini"
   ],
   "priority": "high",
-  "status": "failed",
+  "status": "pending",
   "agents": {
     "gpt": {
       "status": "done",
@@ -19,10 +19,10 @@
       "note": null
     },
     "gemini": {
-      "status": "failed",
-      "started_at": "2026-12-03T15:20:18+09:00",
-      "finished_at": "2026-12-03T15:20:21+09:00",
-      "report": "reports/20261203-002_gemini_final.md",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
       "retries": 0,
       "note": null
     }
@@ -90,6 +90,12 @@
       "at": "2026-12-03T15:20:21+09:00",
       "by": "gemini",
       "status": "failed"
+    },
+    {
+      "at": "2026-12-03T15:23:23+09:00",
+      "by": "pickle",
+      "status": "pending",
+      "note": "gemini 재시도 초기화 2차(GEMINI_MODEL=gemini-3.5-flash-lite 로 수정 후)"
     }
   ],
   "_sha": "12a01cedce54c807af9efcf4627ee484188fef50"
