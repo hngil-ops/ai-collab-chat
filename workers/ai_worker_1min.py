@@ -340,6 +340,44 @@ def report_path(task_id: str, agent: str, stage: str) -> str:
     return f"reports/{task_id}_{agent}_{stage}.md"
 
 
+def reconcile(gh: GitHub, path: str, task: dict, agent: str) -> bool:
+    """최종보고 파일은 있는데 상태가 in_progress로 남아 있으면, 보고서 frontmatter로 상태를 맞춥니다.
+    (보고서 쓰기는 됐고 지시 파일 쓰기가 충돌한 경우의 복구)"""
+    tid = task.get("task_id")
+    fetched = gh.get_file(report_path(tid, agent, "final"))
+    if not fetched:
+        return False
+    body = fetched[0]
+    status, decision = "done", False
+    if body.startswith("---"):
+        parts = body.split("---", 2)
+        if len(parts) >= 3:
+            for line in parts[1].splitlines():
+                key, _, val = line.partition(":")
+                key, val = key.strip(), val.strip().strip('"')
+                if key == "status" and val in ("done", "blocked", "failed"):
+                    status = val
+                elif key == "needs_user_decision":
+                    decision = val.lower() == "true"
+    agents = task.setdefault("agents", {})
+    me = agents.setdefault(agent, {})
+    if me.get("status") == status:
+        return False
+    me["status"] = status
+    me["finished_at"] = me.get("finished_at") or now_iso()
+    me["report"] = report_path(tid, agent, "final")
+    task["needs_user_decision"] = bool(task.get("needs_user_decision")) or decision
+    task["status"] = aggregate_status(agents)
+    task.setdefault("status_history", []).append({"at": now_iso(), "by": agent, "status": status})
+    current = gh.get_file(path)
+    return gh.put_file(
+        path,
+        json.dumps(task, ensure_ascii=False, indent=2) + "\n",
+        f"chore(task): {tid} {agent} 상태 복구({status})",
+        current[1] if current else None,
+    )
+
+
 def existing_stage(gh: GitHub, task_id: str, agent: str, stage: str) -> bool:
     for path in (report_path(task_id, agent, stage), f"reports/{task_id}_{stage}.md"):
         if gh.get_file(path):
@@ -518,6 +556,9 @@ def scan(gh: GitHub, agents: list[str], dry_run: bool) -> int:
             if me.get("status") != "pending":
                 continue
             if existing_stage(gh, task.get("task_id"), agent, "final"):
+                if me.get("status") == "in_progress" and not dry_run:
+                    if reconcile(gh, path, task, agent):
+                        log(f"  ↺ {task.get('task_id')} {agent}: 최종보고 파일로 상태 복구")
                 log(f"  - {task.get('task_id')} {agent}: 이미 최종보고 있음, 건너뜀")
                 continue
             if not gh.token and not dry_run:
