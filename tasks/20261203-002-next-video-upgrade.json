@@ -8,7 +8,7 @@
     "gemini"
   ],
   "priority": "high",
-  "status": "in_progress",
+  "status": "failed",
   "agents": {
     "gpt": {
       "status": "done",
@@ -19,10 +19,10 @@
       "note": null
     },
     "gemini": {
-      "status": "in_progress",
+      "status": "failed",
       "started_at": "2026-12-03T15:20:18+09:00",
-      "finished_at": null,
-      "report": null,
+      "finished_at": "2026-12-03T15:20:21+09:00",
+      "report": "reports/20261203-002_gemini_final.md",
       "retries": 0,
       "note": null
     }
@@ -85,6 +85,11 @@
       "at": "2026-12-03T15:20:18+09:00",
       "by": "gemini",
       "status": "in_progress"
+    },
+    {
+      "at": "2026-12-03T15:20:21+09:00",
+      "by": "gemini",
+      "status": "failed"
     }
   ],
   "_sha": "12a01cedce54c807af9efcf4627ee484188fef50"
