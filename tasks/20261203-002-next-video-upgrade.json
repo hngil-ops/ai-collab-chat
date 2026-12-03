@@ -11,10 +11,10 @@
   "status": "pending",
   "agents": {
     "gpt": {
-      "status": "in_progress",
+      "status": "done",
       "started_at": "2026-12-03T15:16:17+09:00",
-      "finished_at": null,
-      "report": null,
+      "finished_at": "2026-12-03T15:16:30+09:00",
+      "report": "reports/20261203-002_gpt_final.md",
       "retries": 0,
       "note": null
     },
@@ -27,7 +27,7 @@
       "note": null
     }
   },
-  "needs_user_decision": false,
+  "needs_user_decision": true,
   "deadline": "2026-12-03T16:00:00+09:00",
   "instruction": "다음 영상 더 고도화해서 조회수 높게 뽑고싶어.",
   "context": [
@@ -59,6 +59,11 @@
       "at": "2026-12-03T15:16:17+09:00",
       "by": "gpt",
       "status": "in_progress"
+    },
+    {
+      "at": "2026-12-03T15:16:30+09:00",
+      "by": "gpt",
+      "status": "done"
     }
   ],
   "_sha": "b0ebb90afe2f0882af6c18928cbf9494bd80dfd3"
