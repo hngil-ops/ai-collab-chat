@@ -8,7 +8,7 @@
     "gemini"
   ],
   "priority": "high",
-  "status": "pending",
+  "status": "in_progress",
   "agents": {
     "gpt": {
       "status": "done",
@@ -19,8 +19,8 @@
       "note": null
     },
     "gemini": {
-      "status": "pending",
-      "started_at": null,
+      "status": "in_progress",
+      "started_at": "2026-12-03T15:24:11+09:00",
       "finished_at": null,
       "report": null,
       "retries": 0,
@@ -96,7 +96,12 @@
       "by": "pickle",
       "status": "pending",
       "note": "gemini 재시도 초기화 2차(GEMINI_MODEL=gemini-3.5-flash-lite 로 수정 후)"
+    },
+    {
+      "at": "2026-12-03T15:24:11+09:00",
+      "by": "gemini",
+      "status": "in_progress"
     }
   ],
-  "_sha": "12a01cedce54c807af9efcf4627ee484188fef50"
+  "_sha": "5db39f4c943543163121fe64e9fbcf94921ab14a"
 }
