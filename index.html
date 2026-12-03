@@ -26,6 +26,16 @@
       --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.4);
     }
   }
+  /* 다크 모드 미리보기: 주소 뒤에 ?theme=dark 를 붙이면 이 팔레트를 쓴다 */
+  html[data-theme="dark"]{
+    --bg:#0a0e14; --card:#141a23; --card2:#111721; --text:#e8eef6; --muted:#95a3b4;
+    --line:#232c39; --line2:#1b232e;
+    --accent:#7c95ff; --accent-soft:#18233c;
+    --good:#4dd4a4; --good-soft:#102a22;
+    --warn:#f0b357; --warn-soft:#2a2113;
+    --hot:#ff8b80; --hot-soft:#2c1715;
+    --shadow:0 1px 2px rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.4);
+  }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -546,6 +556,13 @@ python workers\ai_worker_1min.py          :: 60초마다 계속</code></pre>
   </footer>
 </main>
 
+<script>
+(function(){
+  try{
+    if(/[?&]theme=dark\b/.test(location.search)) document.documentElement.setAttribute("data-theme", "dark");
+  }catch(e){}
+})();
+</script>
 <script>
 (function(){
   "use strict";
