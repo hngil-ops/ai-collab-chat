@@ -11,6 +11,12 @@ reports/{task_id}_summary.md           # (선택) 피클이 여러 AI 결과를 
 
 `agent` ∈ `gpt` | `gemini` | `dot`
 
+## archive/
+
+다시 돌려야 해서 상태를 `pending`으로 되돌린 작업의 **이전 보고서**는 여기로 옮겨 둡니다.
+워커는 `reports/{task_id}_{agent}_final.md` 파일이 남아 있으면 그 AI를 건너뛰므로(중복 실행 방지),
+재시도 전에 최종보고를 지우지 않고 이 폴더로 옮깁니다. 원문은 그대로 보존됩니다.
+
 ## 초동보고에 들어갈 것
 
 - 무엇을 하기로 했는지 한 줄
