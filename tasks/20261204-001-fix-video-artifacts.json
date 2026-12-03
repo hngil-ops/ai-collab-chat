@@ -1,0 +1,60 @@
+{
+  "task_id": "20261204-001",
+  "created_at": "2026-12-04T08:50:00+09:00",
+  "created_by": "pickle",
+  "title": "영상 속 부자연스러운 부분 개선",
+  "target": [
+    "gpt",
+    "gemini"
+  ],
+  "priority": "normal",
+  "status": "pending",
+  "agents": {
+    "gpt": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "retries": 0,
+      "note": null
+    },
+    "gemini": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "retries": 0,
+      "note": null
+    }
+  },
+  "needs_user_decision": false,
+  "deadline": "2026-12-04T18:00:00+09:00",
+  "instruction": "어색하고 이상한 부분 개선·보완해",
+  "context": [
+    "냄비뚜껑 영상(12/3 19시, 6단 냄비뚜껑 정리대)에서 이미지와 배경의 경계가 어색하게 보인다(윤곽이 딱 붙어 떠 보이거나 경계선이 남는다)",
+    "가재영상(12/3 17시, 블루 랍스터 EP.1)에서 영상 중간에 원작자 이전 로고가 갑자기 떴다가 들어간다",
+    "지금 파이프라인은 Python + Pillow + FFmpeg + 무료 AI 이미지/원본 컷 편집이다. 경계 페더링·블렌딩과 크롭·마스크 처리로 이질감과 원작자 로고 노출을 깔끔하게 없애는 구체적인 방법과 실제로 돌아가는 FFmpeg/Pillow 코드가 필요하다",
+    "결과물은 1080x1920 세로 쇼핑숏폼(15~30초)이고, 유료 결제 없이 무료 도구·무료 크레딧만 쓴다. 유튜브 쇼츠·인스타 릴스·네이버 클립에 올려 수익화하므로 결과물의 상업적 이용 가능 여부와 재사용 콘텐츠 정책도 함께 봐야 한다",
+    "사용 환경: Windows 사무용 PC + 안드로이드 폰. 코드는 Windows에서 python/ffmpeg 명령으로 바로 실행할 수 있는 형태로 달라"
+  ],
+  "deliverable": {
+    "format": "markdown",
+    "sections": [
+      "두 영상에서 어색해 보이는 원인 진단(경계 띠·이질감·로고 노출이 각각 어떤 조건에서 생기는지)",
+      "Pillow로 경계를 페더링·블렌딩해 배경과 자연스럽게 붙이는 절차와 복붙 가능한 코드(알파 마스크·가우시안 블러·색상 매칭 포함)",
+      "FFmpeg 필터 체인으로 경계·마스크·크롭을 처리하는 명령 예시(overlay, alphaextract, boxblur, drawbox, crop 등)와 각 옵션 설명",
+      "원작자 로고가 중간에 노출되는 원인과 제거 방법(구간 검출·크롭·마스크·블러·해당 프레임 대체) 및 재발 방지 체크리스트",
+      "12/3 냄비뚜껑·가재 영상 2편에 바로 적용하는 순서(1편 재렌더 기준 단계별 작업)",
+      "리스크(원본 컷·무료 AI 결과물의 저작권과 재사용 콘텐츠 정책, 로고 제거 시 주의점)"
+    ]
+  },
+  "issue_number": null,
+  "status_history": [
+    {
+      "at": "2026-12-04T08:50:00+09:00",
+      "by": "pickle",
+      "status": "pending"
+    }
+  ],
+  "_sha": null
+}
