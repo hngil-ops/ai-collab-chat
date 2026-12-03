@@ -85,7 +85,9 @@
   @media(min-width:760px){ .grid.two{grid-template-columns:1fr 1fr} .grid.three{grid-template-columns:repeat(3,1fr)} }
 
   .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:560px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:640px}
+  #tools table{min-width:820px}
+  .hint{display:none}
   th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
   th{background:var(--card2);font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;position:sticky;top:0}
   tr:last-child td{border-bottom:0}
@@ -155,6 +157,9 @@
   .out{margin-top:10px}
   .out .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
   .foot{color:var(--muted);font-size:11px;margin-top:8px}
+  @media(max-width:700px){
+    .hint{display:block;font-size:11px;color:var(--muted);margin:4px 0 0;text-align:right}
+  }
 
   footer{border-top:1px solid var(--line);margin-top:8px;padding:14px 0 0;color:var(--muted);font-size:11.5px}
   footer a{color:var(--muted)}
@@ -295,6 +300,7 @@
         </tbody>
       </table>
     </div>
+    <p class="hint">표는 옆으로 넘겨서 보세요 →</p>
 
     <div class="note hot">
       <b>지금 점검할 것 — Kling 무료 결과물의 상업 이용.</b><br>
@@ -367,6 +373,7 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,durat
         </tbody>
       </table>
     </div>
+    <p class="hint">표는 옆으로 넘겨서 보세요 →</p>
   </section>
 
   <!-- ================= 3. 쇼핑쇼츠 동향 ================= -->
@@ -425,6 +432,7 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,durat
         </tbody>
       </table>
     </div>
+    <p class="hint">표는 옆으로 넘겨서 보세요 →</p>
     <p class="foot">출처: TrendLens 「이번 주 쇼핑 쇼츠 리포트」(2026-12-03, 한국 상품 쇼츠 2,339개 분석) · 브랜드 등장 시점 실험은 Google/Wolt 사례(2026-07): 4초 안에 브랜드를 보여 준 쪽이 브랜드 메시지 도달 75% 높음.</p>
 
     <h3>주의 (계정 리스크)</h3>
