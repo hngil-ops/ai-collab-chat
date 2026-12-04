@@ -27,7 +27,7 @@
       "note": null
     }
   },
-  "needs_user_decision": true,
+  "needs_user_decision": false,
   "deadline": "2026-12-03T16:00:00+09:00",
   "instruction": "다음 영상 더 고도화해서 조회수 높게 뽑고싶어.",
   "context": [
@@ -108,5 +108,6 @@
       "status": "done"
     }
   ],
-  "_sha": "5db39f4c943543163121fe64e9fbcf94921ab14a"
+  "_sha": "5db39f4c943543163121fe64e9fbcf94921ab14a",
+  "user_decision": "2026-12-04 사용자 승인: Python+FFmpeg 자동화 유지 + 60fps 프레임보간·이미지 업스케일·디코이 훅 테스트 적용 확정"
 }
