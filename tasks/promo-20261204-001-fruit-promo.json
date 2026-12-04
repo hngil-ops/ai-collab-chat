@@ -11,8 +11,8 @@
   "status": "pending",
   "agents": {
     "gpt": {
-      "status": "pending",
-      "started_at": null,
+      "status": "in_progress",
+      "started_at": "2026-12-04T14:34:43+09:00",
       "finished_at": null,
       "report": null,
       "retries": 0,
@@ -56,6 +56,12 @@
       "at": "2026-12-04T14:35:00+09:00",
       "by": "pickle",
       "status": "pending"
+    },
+    {
+      "at": "2026-12-04T14:34:43+09:00",
+      "by": "gpt",
+      "status": "in_progress"
     }
-  ]
+  ],
+  "_sha": "8d3ba774e7999164cb80dfca04afcaa3e9727403"
 }
