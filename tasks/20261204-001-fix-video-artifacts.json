@@ -8,7 +8,7 @@
     "gemini"
   ],
   "priority": "normal",
-  "status": "pending",
+  "status": "in_progress",
   "agents": {
     "gpt": {
       "status": "done",
@@ -19,8 +19,8 @@
       "note": null
     },
     "gemini": {
-      "status": "pending",
-      "started_at": null,
+      "status": "in_progress",
+      "started_at": "2026-12-04T09:36:52+09:00",
       "finished_at": null,
       "report": null,
       "retries": 0,
@@ -80,7 +80,12 @@
       "by": "pickle",
       "status": "pending",
       "note": "gemini 503 재시도 초기화"
+    },
+    {
+      "at": "2026-12-04T09:36:52+09:00",
+      "by": "gemini",
+      "status": "in_progress"
     }
   ],
-  "_sha": "2781a5c9f87e35e1312dc77f06bdf9daaa66ccbc"
+  "_sha": "4a7f15d2cb867028ae9e0bd4b11061ca491ba5d4"
 }
