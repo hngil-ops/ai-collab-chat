@@ -249,6 +249,7 @@ frontmatter(`agent: codex`, `stage: final`, `status: done|blocked|failed`) + 절
 | 타임아웃 | 기획 20분, 렌더 60분(넘으면 그 실행만 중단하고 실패 처리) |
 | 도구 점검 | 실행 전 `claude --version` / `codex --version` / `ffmpeg -version` / `gh --version` |
 | 결과 검증 | 보고서·mp4 파일이 실제로 있는지 확인(없으면 성공으로 치지 않음) |
+| 권한 모드 | `--permission-mode dontAsk`(기본). 버전에 따라 `CLAUDE_PERMISSION_MODE` 로 바꿈 |
 | 과금 보호 | 자식 프로세스에서 `ANTHROPIC_API_KEY`·`OPENAI_API_KEY`를 제거(구독 로그인 사용) |
 | 커밋 범위 | `tasks/`, `reports/`만 add. 다른 변경은 건드리지 않음 |
 

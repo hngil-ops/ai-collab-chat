@@ -52,6 +52,8 @@ GIT_TIMEOUT = int(os.environ.get("GIT_TIMEOUT", "240"))
 LOCK_STALE_MIN = int(os.environ.get("LOCK_STALE_MIN", "30"))
 RELEASE_ENABLED = os.environ.get("VIDEO_RELEASE", "1") not in ("0", "false", "no")
 KEEP_API_KEYS = os.environ.get("VIDEO_KEEP_API_KEYS", "0") in ("1", "true", "yes")
+# 헤드리스 권한 모드. 버전에 따라 값이 다를 수 있다(claude --help 로 확인).
+CLAUDE_PERMISSION_MODE = os.environ.get("CLAUDE_PERMISSION_MODE", "dontAsk")
 
 STAGE_TODO = ("planning", "production")
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -487,7 +489,7 @@ def run_claude(task: dict, dry_run: bool) -> tuple[bool, str]:
     arg = PROMPT_ARGS["claude"].format(tid=tid)
     extra = os.environ.get("CLAUDE_EXTRA_ARGS", "").split()
     cmd = [os.environ.get("CLAUDE_BIN") or "claude", "--print", "--output-format", "text",
-           "--permission-mode", "dontAsk"] + extra + [arg]
+           "--permission-mode", CLAUDE_PERMISSION_MODE] + extra + [arg]
     if dry_run:
         log(f"  [dry-run] 프롬프트 {len(prompt)}자 → {os.path.join(out_dir, 'prompt_claude.md')}")
         log(f"  [dry-run] {subprocess.list2cmdline(cmd) if os.name == 'nt' else ' '.join(cmd)}")
