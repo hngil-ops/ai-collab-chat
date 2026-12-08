@@ -79,11 +79,12 @@ def log(msg: str) -> None:
 # 프로세스 실행
 # ---------------------------------------------------------------------------
 def _win_aware(cmd: list[str]) -> list[str]:
-    """Windows 에서 npm 설치된 .cmd/.bat 셔틀은 cmd /c 로 감싸야 실행된다."""
+    """Windows 에서 npm 설치된 .cmd/.bat 셔틀은 shutil.which 로 찾은 뒤 cmd /c 로 감싸야 실행된다."""
     if os.name == "nt" and cmd:
-        exe = cmd[0].lower()
-        if exe.endswith((".cmd", ".bat")):
-            return ["cmd", "/c"] + cmd
+        resolved = shutil.which(cmd[0]) or cmd[0]
+        if resolved.lower().endswith((".cmd", ".bat")):
+            return ["cmd", "/c", resolved] + cmd[1:]
+        return [resolved] + cmd[1:]
     return cmd
 
 

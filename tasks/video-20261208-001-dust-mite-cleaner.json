@@ -3,8 +3,8 @@
   "kind": "video",
   "created_at": "2026-12-08T10:21:00+09:00",
   "created_by": "pickle",
-  "stage": "blocked",
-  "status": "blocked",
+  "stage": "production",
+  "status": "pending",
   "priority": "high",
   "title": "무선 핸디 침구 청소기 쇼츠 (12/8 19시 테스트)",
   "topic": "2만 원대 무선 핸디 침구(진드기) 청소기 실사용 중심 숏폼 기획 및 렌더링 테스트",
@@ -90,12 +90,12 @@
     },
     "codex": {
       "role": "홍보국장",
-      "status": "blocked",
-      "started_at": "2026-12-08T14:09:09+09:00",
-      "finished_at": "2026-12-08T14:10:21+09:00",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
       "report": null,
-      "attempts": 2,
-      "note": "2회 실패 — codex exit 127: 명령을 찾을 수 없습니다: codex"
+      "attempts": 0,
+      "note": null
     },
     "pickle": {
       "role": "총괄·게시",
@@ -127,7 +127,7 @@
     "links": {},
     "notice": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
   },
-  "needs_user_decision": true,
+  "needs_user_decision": false,
   "deadline": "2026-12-08T19:00:00+09:00",
   "status_history": [
     {
@@ -159,7 +159,13 @@
       "by": "codex",
       "stage": "blocked",
       "note": "2회 실패 — codex exit 127: 명령을 찾을 수 없습니다: codex"
+    },
+    {
+      "at": "2026-12-08T14:12:00+09:00",
+      "by": "pickle",
+      "stage": "production",
+      "note": "Windows _win_aware shutil.which(.cmd) 보완 후 codex 단계 재개"
     }
   ],
-  "updated_at": "2026-12-08T14:10:21+09:00"
+  "updated_at": "2026-12-08T14:12:00+09:00"
 }
