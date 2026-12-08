@@ -3,8 +3,8 @@
   "kind": "video",
   "created_at": "2026-12-08T10:21:00+09:00",
   "created_by": "pickle",
-  "stage": "planning",
-  "status": "pending",
+  "stage": "production",
+  "status": "in_progress",
   "priority": "high",
   "title": "무선 핸디 침구 청소기 쇼츠 (12/8 19시 테스트)",
   "topic": "2만 원대 무선 핸디 침구(진드기) 청소기 실사용 중심 숏폼 기획 및 렌더링 테스트",
@@ -81,16 +81,16 @@
   "agents": {
     "claude": {
       "role": "기획국장",
-      "status": "pending",
-      "started_at": null,
-      "finished_at": null,
+      "status": "done",
+      "started_at": "2026-12-08T13:33:03+09:00",
+      "finished_at": "2026-12-08T13:35:32+09:00",
       "report": null,
       "attempts": 0,
       "note": null
     },
     "codex": {
       "role": "홍보국장",
-      "status": "waiting",
+      "status": "pending",
       "started_at": null,
       "finished_at": null,
       "report": null,
@@ -108,7 +108,7 @@
     }
   },
   "artifacts": {
-    "plan": null,
+    "plan": "reports/video-20261208-001_claude_plan.md",
     "video_dir": null,
     "files": [],
     "thumbnail": null,
@@ -135,6 +135,13 @@
       "by": "pickle",
       "stage": "planning",
       "note": "3단 파이프라인 1호 테스트 지시 등록 — 12/8 19:00 저녁 숏폼용 무선 핸디 침구 청소기(실측 28,710원·★5.0/191건, 12-07 21:39 기준)"
+    },
+    {
+      "at": "2026-12-08T13:35:32+09:00",
+      "by": "claude",
+      "stage": "production",
+      "note": "기획안 작성 완료"
     }
-  ]
+  ],
+  "updated_at": "2026-12-08T13:35:32+09:00"
 }
