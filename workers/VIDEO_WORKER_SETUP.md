@@ -16,9 +16,9 @@
 | Python 3.10 이상 | 워커 실행 | 워커가 안 돌아감 |
 | Git | 저장소 받기·커밋·푸시 | 워커가 안 돌아감 |
 | FFmpeg | 영상 렌더 | 코덱스 단계가 멈춤 |
-| Claude Code (`claude`) | 기획국장 | 기획 단계가 대기(다른 건 계속) |
-| Codex CLI (`codex`) | 홍보국장 | 렌더 단계가 대기 |
-| GitHub CLI (`gh`) | Release에 mp4 첨부 | 첨부 생략(파일은 output 폴더에 남음) |
+| Claude Code, 명령 이름 claude | 기획국장 | 기획 단계가 대기(다른 건 계속) |
+| Codex CLI, 명령 이름 codex | 홍보국장 | 렌더 단계가 대기 |
+| GitHub CLI, 명령 이름 gh | Release에 mp4 첨부 | 첨부 생략(파일은 output 폴더에 남음) |
 | Claude Pro 이상 결제 | Claude Code 로그인 | 기획 단계 불가 |
 
 한 번에 설치(이미 있는 항목은 건너뜁니다. 줄마다 따로 붙여넣으세요.)
@@ -216,4 +216,4 @@
 
 - 계획만 보기(실제 실행 없음): --dry-run 을 붙입니다.
 - 푸시 없이 커밋만: --no-push 를 붙입니다.
-- 프롬프트 확인: output\{task_id}\prompt_claude.md, prompt_codex.md 에 그대로 저장돼 있습니다.
+- 프롬프트 확인: output\video-20261209-001\prompt_claude.md, prompt_codex.md 에 그대로 저장돼 있습니다.
