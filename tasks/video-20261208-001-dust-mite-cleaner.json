@@ -3,8 +3,8 @@
   "kind": "video",
   "created_at": "2026-12-08T10:21:00+09:00",
   "created_by": "pickle",
-  "stage": "ready_to_publish",
-  "status": "in_progress",
+  "stage": "done",
+  "status": "done",
   "priority": "high",
   "title": "무선 핸디 침구 청소기 쇼츠 (12/8 19시 테스트)",
   "topic": "2만 원대 무선 핸디 침구(진드기) 청소기 실사용 중심 숏폼 기획 및 렌더링 테스트",
@@ -99,12 +99,12 @@
     },
     "pickle": {
       "role": "총괄·게시",
-      "status": "pending",
+      "status": "done",
       "started_at": null,
-      "finished_at": null,
+      "finished_at": "2026-12-08T14:52:00+09:00",
       "report": null,
       "attempts": 0,
-      "note": null
+      "note": "12/8 19시는 기존 집사 풀더빙 방식으로 제작 확정, 내일부터 코덱스 edge-tts·assets.sources 연동 반영"
     }
   },
   "artifacts": {
@@ -198,7 +198,13 @@
       "by": "codex",
       "stage": "ready_to_publish",
       "note": "렌더 완료"
+    },
+    {
+      "at": "2026-12-08T14:52:00+09:00",
+      "by": "pickle",
+      "stage": "done",
+      "note": "사용자 결정 반영: 12/8 19시는 기존 풀더빙 진행, 코덱스 edge-tts·실물 이미지 소스 연동 반영"
     }
   ],
-  "updated_at": "2026-12-08T14:30:04+09:00"
+  "updated_at": "2026-12-08T14:52:00+09:00"
 }

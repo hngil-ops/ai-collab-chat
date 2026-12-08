@@ -405,10 +405,13 @@ def build_codex_prompt(task: dict) -> str:
         "",
         "[임무]",
         f"1) {plan_file} 와 지시를 읽는다. 기획안이 없거나 비어 있으면 아무것도 만들지 말고 blocked로 보고한다.",
-        "2) 기획안의 씬 테이블대로 FFmpeg(또는 Python+FFmpeg)로 렌더한다. 소스가 없으면 기획안의 화면 설명에 맞춰",
-        "   타이포·도형·색면·확대/이동(켄번즈) 애니메이션으로 구성한다. 외부 유료 자산·워터마크는 쓰지 않는다.",
-        "3) 첫 3초 훅을 가장 강하게. 자막은 안전 영역(상하 12%, 좌우 6%) 안, 한 화면 22자 이내.",
-        "4) 음량 정규화(loudnorm I=-14 LUFS, TP=-1.5), 무음 구간 -50dB 이하.",
+        "2) 기획안의 씬 테이블대로 FFmpeg(또는 Python+FFmpeg)로 렌더한다. 아래 [지시]의 assets.sources 에 이미지/영상 경로가 있으면",
+        "   반드시 그 실물 소스를 확대/이동(켄번즈)·분할·콜라주로 활용해 게시용 완성본을 만든다(외부 유료 자산·워터마크 금지).",
+        "   소스가 전혀 없을 때만 타이포·도형 구성안으로 만들고 한계를 명시한다.",
+        "3) 첫 3초 훅을 가장 강하게. 자막은 안전 영역(1080x1920 기준 상단 280px·하단 440px 비움, 좌우 90px 여백) 안, 한 화면 22자 이내.",
+        "   렌더 후 contact_sheet.jpg 를 만들어 자막 잘림·겹침이 없는지 자체 확인한다.",
+        "4) 한국어 음성 더빙은 Python edge-tts(ko-KR-SunHiNeural 또는 ko-KR-InJoonNeural)로 생성해 합성하고,",
+        "   음량을 정규화한다(loudnorm I=-14 LUFS, TP=-1.5, 무음 구간 -50dB 이하).",
         "5) 채널별 카피를 copy.md 로 정리한다(유튜브·인스타·네이버 클립·인포크 + 고정 댓글 문구).",
         "",
         "[규칙]",
@@ -440,6 +443,9 @@ def build_codex_prompt(task: dict) -> str:
     ]
     for ctx in task.get("context") or []:
         lines.append(f"- 제약: {ctx}")
+    assets = task.get("assets") or {}
+    sources = assets.get("sources") or []
+    lines.append(f"- assets.sources ({len(sources)}건): " + (", ".join(str(s) for s in sources) if sources else "없음"))
     lines += ["", f"[기획안 원문] {plan_file}", plan_text or "(기획안 파일이 없습니다)"]
     return "\n".join(lines) + "\n"
 
