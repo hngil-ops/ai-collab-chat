@@ -47,7 +47,7 @@
   │
   ├─▶ 코덱스        codex exec →  output/{task_id}/*.mp4, thumbnail.jpg, copy.md
   │                              reports/{task_id}_codex_final.md
-  │                              stage: ready_to_publish  (+ gh release video-{task_id})
+  │                              stage: ready_to_publish  (+ gh release video-20261209-001)
   │
   └─▶ 집사          사용자 확인 → 게시 → publish.links 기록 → stage: published
 ```
@@ -164,7 +164,7 @@ needs_user_decision: false
 | `render.sh` / `render.py` | 실제로 쓴 렌더 명령(재현용) |
 
 - `output/`은 **`.gitignore` 대상**입니다. 영상 원본은 저장소에 커밋하지 않고
-  **GitHub Release `video-{task_id}`** 에 첨부합니다(공개 저장소 용량·속도 보호).
+  **GitHub Release `video-{YYYYMMDD}-{NNN}`** 예: `video-20261209-001` 에 첨부합니다(공개 저장소 용량·속도 보호).
 - 음량은 `loudnorm`(I=-14 LUFS, TP=-1.5) 기준, 무음 구간 -50dB 이하.
 
 ### 5.3 최종보고 — `reports/{task_id}_codex_final.md`
@@ -198,7 +198,7 @@ frontmatter(`agent: codex`, `stage: final`, `status: done|blocked|failed`) + 절
 - [ ] 음량 정규화 완료, 첫 3초에 훅
 - [ ] `thumbnail.jpg`, `copy.md` 있음
 - [ ] `reports/{task_id}_codex_final.md` 있음
-- [ ] Release `video-{task_id}`에 mp4 첨부(또는 경로 기록)
+- [ ] Release `video-20261209-001` 형식의 태그에 mp4 첨부(또는 경로 기록)
 - [ ] 지시 파일 `stage`가 `ready_to_publish`
 
 **집사 → 사용자** (이걸 만족해야 `published`)
@@ -235,7 +235,7 @@ frontmatter(`agent: codex`, `stage: final`, `status: done|blocked|failed`) + 절
 ② lock 확인 (workers/.video_worker.lock — 살아 있는 락이면 이번 바퀴 건너뜀)
 ③ tasks/video-*.json 중 stage=planning | production 인 가장 이른 작업 1건 선택
 ④   planning   → claude -p (기획) → _claude_plan.md 확인 → stage=production
-     production → codex exec (렌더) → mp4·리포트 확인 → gh release video-{task_id} → stage=ready_to_publish
+     production → codex exec (렌더) → mp4·리포트 확인 → gh release video-20261209-001 → stage=ready_to_publish
 ⑤ 바뀐 파일만 git add tasks reports → commit → push (실패 시 pull --rebase 후 1회 재시도)
 ⑥ lock 해제
 ```

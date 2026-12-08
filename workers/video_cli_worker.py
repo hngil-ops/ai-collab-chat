@@ -513,8 +513,13 @@ def git_remote_repo() -> str | None:
         url = url[len("git@github.com:"):]
     elif "github.com/" in url:
         url = url.split("github.com/", 1)[1]
+    else:
+        return None
     url = url.removesuffix(".git").strip("/")
-    return url if "/" in url else None
+    parts = url.split("/")
+    if len(parts) != 2 or not all(parts):
+        return None
+    return url
 
 
 def find_video_files(task_id: str) -> list[str]:
@@ -532,6 +537,11 @@ def find_video_files(task_id: str) -> list[str]:
     return sorted(found)
 
 
+def task_id_tag(tid: str) -> str:
+    """Release 태그. task_id 가 이미 video- 로 시작하면 그대로 쓴다(video-video-… 방지)."""
+    return tid if tid.startswith("video-") else f"video-{tid}"
+
+
 def ensure_release(task: dict, files: list[str], gh: str | None) -> str | None:
     """GitHub Release video-{task_id} 에 mp4 를 올린다. gh 가 없으면 None."""
     tid = task["task_id"]
@@ -542,7 +552,7 @@ def ensure_release(task: dict, files: list[str], gh: str | None) -> str | None:
     if not gh or not repo:
         log("  · gh 없음 또는 원격 저장소 확인 실패: Release 생략(파일은 output/ 에 있음)")
         return None
-    tag = f"video-{tid}"
+    tag = task_id_tag(tid)
     notes_file = os.path.join(OUTPUT, tid, "release_notes.md")
     notes = "\n".join(
         [
@@ -582,6 +592,8 @@ def ensure_release(task: dict, files: list[str], gh: str | None) -> str | None:
 
 def run_codex(task: dict, dry_run: bool) -> tuple[bool, str]:
     tid = task["task_id"]
+    if not os.path.exists(plan_path(tid)):
+        return False, "기획안이 없습니다 — 클로드 단계(planning)를 먼저 마쳐야 합니다"
     out_dir = ensure_output(tid)
     prompt = build_codex_prompt(task)
     arg = PROMPT_ARGS["codex"].format(tid=tid)
@@ -603,7 +615,10 @@ def run_codex(task: dict, dry_run: bool) -> tuple[bool, str]:
     files = find_video_files(tid)
     if not files:
         return False, "mp4 산출물을 찾지 못했습니다"
-    sizes = ", ".join(f"{os.path.basename(p)} {os.path.getsize(p)//1024}KB" for p in files)
+    def size(p: str) -> str:
+        n = os.path.getsize(p)
+        return f"{n//1024}KB" if n >= 1024 else f"{n}B"
+    sizes = ", ".join(f"{os.path.basename(p)} {size(p)}" for p in files)
     log(f"  ✓ 산출물: {sizes}")
     return True, "ok"
 
