@@ -1,0 +1,85 @@
+{
+  "_note": "복사용 템플릿입니다. 이 파일을 그대로 쓰지 말고, 복사해서 tasks/video-YYYYMMDD-NNN-슬러그.json 으로 저장한 뒤 task_id·created_at·title·instruction·context 를 채우세요. 워커는 stage가 planning 또는 production인 video-*.json 만 집습니다. 규격: PROTOCOL_VIDEO_PIPELINE.md",
+  "task_id": "video-template",
+  "kind": "video",
+  "created_at": "2026-12-08T10:00:00+09:00",
+  "created_by": "pickle",
+  "stage": "template",
+  "status": "cancelled",
+  "priority": "normal",
+  "title": "📄 영상 지시서 템플릿 (복사해서 새 파일로 저장)",
+  "format": {
+    "platforms": ["youtube_shorts", "instagram_reels", "naver_clip", "inpock"],
+    "aspect": "1080x1920",
+    "duration_sec": [15, 30],
+    "fps": 30,
+    "captions": "필수 (소리 꺼도 이해되게)",
+    "files": ["{task_id}_yt.mp4", "{task_id}_720p.mp4"]
+  },
+  "agents": {
+    "claude": {
+      "role": "기획국장",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "attempts": 0,
+      "note": null
+    },
+    "codex": {
+      "role": "홍보국장",
+      "status": "waiting",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "attempts": 0,
+      "note": null
+    },
+    "pickle": {
+      "role": "총괄·게시",
+      "status": "waiting",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "attempts": 0,
+      "note": null
+    }
+  },
+  "instruction": "무엇을 몇 초짜리로, 누구에게 보여줄 영상인지 한 문단으로 적습니다. 소재·타깃·길이·반드시 넣을 장면·빼야 할 것을 함께 적으면 기획안 품질이 올라갑니다.",
+  "context": [
+    "1080x1920 세로, 15~30초, 자막 필수, 소리 꺼도 이해되는 구성",
+    "제품명·브랜드·가격·CTA는 영상과 제목에 노출하지 않고 고정 댓글에서 공개",
+    "고정/첫 댓글 맨 위 첫 줄에 공정위 대가성 고지 문구",
+    "무료 자산만 사용(유료 스톡·워터마크 금지), 상업적 이용 가능한 소스"
+  ],
+  "references": [],
+  "assets": {
+    "sources": [],
+    "music": null
+  },
+  "artifacts": {
+    "plan": null,
+    "video_dir": null,
+    "files": [],
+    "thumbnail": null,
+    "copy": null,
+    "release": null
+  },
+  "publish": {
+    "targets": ["youtube_shorts", "instagram_reels", "naver_clip", "inpock"],
+    "copy_file": null,
+    "published_at": null,
+    "links": {},
+    "notice": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  },
+  "needs_user_decision": false,
+  "deadline": null,
+  "status_history": [
+    {
+      "at": "2026-12-08T10:00:00+09:00",
+      "by": "pickle",
+      "stage": "template",
+      "note": "복사용 템플릿"
+    }
+  ]
+}

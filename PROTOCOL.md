@@ -25,6 +25,10 @@
 > ② `DOT_WEBHOOK_URL`을 지정했을 때만 동작하는 **브리지 모드**(자체 중계 서버·n8n 웹훅) 중 하나로만 붙습니다.
 > 브리지가 없으면 워커는 `dot` 작업을 `blocked`로 남기고 GPT·Gemini 작업만 처리합니다.
 
+> 🎬 **영상 제작은 별도 3단 체계로 돕니다.** 집사(총괄·게시) / 클로드 코드(기획국장) / 코덱스(홍보국장)는
+> §11의 [PROTOCOL_VIDEO_PIPELINE.md](PROTOCOL_VIDEO_PIPELINE.md)를 따릅니다(지시 파일 `tasks/video-*.json`, 단계 `stage`).
+> 이 문서(v1)는 조사·보고 작업에 그대로 쓰입니다.
+
 ---
 
 ## 2. 저장소 구조
@@ -234,6 +238,33 @@ needs_user_decision: true
 
 ---
 
-## 11. 버전
+## 11. 영상 제작 파이프라인 v2 (클로드 코드 · 코덱스)
+
+영상 1편은 **기획 → 제작 → 게시**로 나뉘고, 각 단계의 담당·파일 이름·인수인계 조건이 따로 정해져 있습니다.
+전체 규격은 **[PROTOCOL_VIDEO_PIPELINE.md](PROTOCOL_VIDEO_PIPELINE.md)** 이고, 여기서는 v1과 다른 점만 적습니다.
+
+| 항목 | v1 (이 문서) | v2 (영상) |
+| --- | --- | --- |
+| 지시 파일 | `tasks/{YYYYMMDD}-NNN-*.json` | `tasks/video-{YYYYMMDD}-NNN-*.json` |
+| 진행 값 | `status` + `agents.{gpt,gemini,dot}.status` | **`stage`** (`planning`→`production`→`ready_to_publish`→`published`, 예외 `blocked`) |
+| 담당 | GPT·Gemini·Dot (API 키) | 집사 · 클로드 코드(`claude`) · 코덱스(`codex`) — **구독 로그인 CLI** |
+| 산출물 | `reports/{task_id}_{agent}_*.md` | `reports/{task_id}_claude_plan.md`, `reports/{task_id}_codex_final.md`, `output/{task_id}/*.mp4` |
+| 실행기 | `workers/ai_worker_1min.py` | `workers/video_cli_worker.py` (`--check`, `--once`, `--mark-published`) |
+| 게시 | 피클이 사용자에게 보고 | **집사만 게시**(사용자 확인 후). 워커는 `ready_to_publish`에서 멈춤 |
+
+**충돌 방지 3규칙**
+
+1. 영상 지시에는 `video-` 접두사를 붙인다. v1 워커는 `target`에 `gpt`/`gemini`가 없으면 그 파일을 건드리지 않는다.
+2. 영상 파일에 v1의 §5 집계 규칙을 적용하지 않는다. `stage`가 유일한 기준이다.
+3. 같은 일을 두 AI에게 동시에 시키지 않는다(중복 과금·중복 렌더 방지).
+
+부속 문서: [workers/prompts_video.md](workers/prompts_video.md)(기획·렌더 프롬프트),
+[workers/VIDEO_WORKER_SETUP.md](workers/VIDEO_WORKER_SETUP.md)(회사 PC 설치·실행),
+[tasks/video-template.json](tasks/video-template.json)(지시서 양식).
+
+---
+
+## 12. 버전
 
 - v1 (2026-12-03): 최초 작성. `tasks/20261203-001-video-upgrade.json`이 첫 지시.
+- v1.1 (2026-12-08): §11 영상 파이프라인 v2 안내 추가(클로드 코드·코덱스 3단 체계).

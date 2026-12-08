@@ -1,5 +1,24 @@
 # workers — 1분 폴링 실행기
 
+| 실행기 | 무엇을 하는가 | 설정 문서 |
+| --- | --- | --- |
+| `ai_worker_1min.py` | GPT·Gemini 지시(`tasks/{날짜}-*.json`) → 보고서 | 이 문서 |
+| `video_cli_worker.py` | 영상 지시(`tasks/video-*.json`) → 클로드 코드 기획 → 코덱스 렌더 | [VIDEO_WORKER_SETUP.md](VIDEO_WORKER_SETUP.md) |
+
+두 실행기는 같은 저장소에서 **서로 다른 접두사의 지시 파일**만 집습니다. 같이 켜 두어도 부딪히지 않습니다.
+
+## 영상 워커 빠른 시작
+
+    python workers/video_cli_worker.py --check    # 도구·로그인·작업 현황
+    python workers/video_cli_worker.py --once     # 한 단계만
+    python workers/video_cli_worker.py            # 60초마다
+
+프롬프트는 [prompts_video.md](prompts_video.md), 설치는 [VIDEO_WORKER_SETUP.md](VIDEO_WORKER_SETUP.md).
+
+---
+
+## 아래는 GPT·Gemini 워커(`ai_worker_1min.py`) 설명입니다.
+
 `ai_worker_1min.py`는 60초마다 이 저장소의 `tasks/`를 확인해서, 자기 대상인 `pending` 지시를
 집어 가고 **초동보고 → 작업 → 최종보고**를 저장소에 자동으로 커밋합니다.
 

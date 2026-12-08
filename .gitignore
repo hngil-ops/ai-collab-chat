@@ -11,3 +11,8 @@ __pycache__/
 # 로그
 *.log
 worker.log
+video_worker.log
+workers/.video_worker.lock
+
+# 영상 산출물(원본은 GitHub Release 로 올린다)
+output/

@@ -11,6 +11,18 @@ reports/{task_id}_summary.md           # (선택) 피클이 여러 AI 결과를 
 
 `agent` ∈ `gpt` | `gemini` | `dot`
 
+### 영상 작업(v2)의 보고서
+
+```
+reports/{task_id}_claude_plan.md       # 기획국장(클로드 코드) 기획안
+reports/{task_id}_codex_final.md       # 홍보국장(코덱스) 렌더 최종보고
+reports/{task_id}_blocked.md           # 재시도 한도 초과로 멈춘 까닭
+reports/{task_id}_pickle_publish.md    # (선택) 집사의 게시 기록
+```
+
+영상 보고서의 frontmatter `stage`는 `plan / final / blocked`을 쓰고, 작업 진행은 `tasks/video-*.json`의
+`stage`가 기준입니다. 규격: [../PROTOCOL_VIDEO_PIPELINE.md](../PROTOCOL_VIDEO_PIPELINE.md) §5.
+
 ## archive/
 
 다시 돌려야 해서 상태를 `pending`으로 되돌린 작업의 **이전 보고서**는 여기로 옮겨 둡니다.

@@ -12,6 +12,20 @@ tasks/{YYYYMMDD}-{3자리 일련번호}-{영문 슬러그}.json
 
 `task_id`는 앞 두 조각(`20261203-001`)이고, `reports/`의 파일 이름이 이 값을 씁니다.
 
+## 영상 지시 (`video-*`)
+
+영상은 별도 체계를 씁니다. **복사해서 쓰는 양식**: [video-template.json](video-template.json)
+
+```
+tasks/video-{YYYYMMDD}-{3자리}-{영문 슬러그}.json      예) tasks/video-20261209-001-winter-kitchen.json
+    task_id = video-20261209-001
+    stage   = planning → production → ready_to_publish → published
+```
+
+- 규격·역할·인수인계 조건: [../PROTOCOL_VIDEO_PIPELINE.md](../PROTOCOL_VIDEO_PIPELINE.md)
+- 실행기: `workers/video_cli_worker.py` (GPT·Gemini 워커는 `video-` 파일을 건드리지 않습니다)
+- `video-template.json`은 `stage: template` 이라 워커가 집지 않습니다.
+
 ## 가장 작은 지시 예시
 
 ```json
