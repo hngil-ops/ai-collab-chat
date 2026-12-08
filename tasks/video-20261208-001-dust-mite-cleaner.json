@@ -3,8 +3,8 @@
   "kind": "video",
   "created_at": "2026-12-08T10:21:00+09:00",
   "created_by": "pickle",
-  "stage": "production",
-  "status": "pending",
+  "stage": "ready_to_publish",
+  "status": "in_progress",
   "priority": "high",
   "title": "무선 핸디 침구 청소기 쇼츠 (12/8 19시 테스트)",
   "topic": "2만 원대 무선 핸디 침구(진드기) 청소기 실사용 중심 숏폼 기획 및 렌더링 테스트",
@@ -90,16 +90,16 @@
     },
     "codex": {
       "role": "홍보국장",
-      "status": "pending",
-      "started_at": null,
-      "finished_at": null,
+      "status": "done",
+      "started_at": "2026-12-08T14:23:08+09:00",
+      "finished_at": "2026-12-08T14:30:04+09:00",
       "report": null,
       "attempts": 0,
       "note": null
     },
     "pickle": {
       "role": "총괄·게시",
-      "status": "waiting",
+      "status": "pending",
       "started_at": null,
       "finished_at": null,
       "report": null,
@@ -109,10 +109,13 @@
   },
   "artifacts": {
     "plan": "reports/video-20261208-001_claude_plan.md",
-    "video_dir": null,
-    "files": [],
-    "thumbnail": null,
-    "copy": null,
+    "video_dir": "output/video-20261208-001",
+    "files": [
+      "output/video-20261208-001/video-20261208-001_720p.mp4",
+      "output/video-20261208-001/video-20261208-001_yt.mp4"
+    ],
+    "thumbnail": "output/video-20261208-001/thumbnail.jpg",
+    "copy": "output/video-20261208-001/copy.md",
     "release": null
   },
   "publish": {
@@ -189,7 +192,13 @@
       "by": "pickle",
       "stage": "production",
       "note": "codex 단계 재개 (충돌로 덮인 blocked 상태 복구)"
+    },
+    {
+      "at": "2026-12-08T14:30:04+09:00",
+      "by": "codex",
+      "stage": "ready_to_publish",
+      "note": "렌더 완료"
     }
   ],
-  "updated_at": "2026-12-08T14:23:00+09:00"
+  "updated_at": "2026-12-08T14:30:04+09:00"
 }
