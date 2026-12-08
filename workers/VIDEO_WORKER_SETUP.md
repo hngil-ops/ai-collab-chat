@@ -202,7 +202,9 @@
 | --- | --- |
 | claude: 명령을 찾을 수 없음 | 창을 새로 열기. 그래도 안 되면 1번 재설치 |
 | 로그인 화면에서 막힘 | 무료 계정으로 로그인한 경우입니다. 결제한 계정으로 다시. claude 실행 → /logout → /login |
-| claude 가 권한 모드 오류로 멈춤 | 이 PC의 claude --help 에 나오는 값으로 바꿉니다. 예: set CLAUDE_PERMISSION_MODE=acceptEdits |
+| claude 가 권한 모드 오류로 멈춤 | 이 PC의 claude --help 에 나오는 값으로 바꿉니다. 예: set CLAUDE_PERMISSION_MODE=acceptEdits (기본값은 bypassPermissions) |
+| `! claude 실패: 기획안 파일이 없거나 너무 짧습니다` | 최신 워커는 stdout 에 기획안이 있으면 직접 저장합니다. 그래도 나오면 output\{task_id}\claude_stdout.log 의 마지막 부분 확인 |
+| git commit: unable to auto-detect email address | 최신 워커는 로컬 저장소에 커밋 신원을 자동 설정합니다. 수동이면 git config user.name/user.email |
 | codex 가 "prompt" 오류 | codex --version 으로 버전 확인. 오래된 버전이면 winget upgrade openai.codex |
 | "기획 단계인데 claude 가 없어 건너뜁니다" | 정상 동작입니다. 클로드 설치 전에는 기획만 대기합니다 |
 | "mp4 산출물을 찾지 못했습니다" | output\{task_id}\codex_stdout.log 확인. 코덱스가 렌더에 실패한 경우입니다 |

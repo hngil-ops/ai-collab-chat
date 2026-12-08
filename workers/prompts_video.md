@@ -6,7 +6,7 @@
 수동 실행 예시(터미널, 저장소 폴더에서)
 
 ```
-claude -p --output-format text --permission-mode dontAsk "output/video-20261209-001/prompt_claude.md 파일을 읽고 그 지시대로 작업해라"
+claude -p --output-format text --permission-mode bypassPermissions "output/video-20261209-001/prompt_claude.md 파일을 읽고 그 지시대로 작업해라"
 codex exec --sandbox workspace-write "output/video-20261209-001/prompt_codex.md 파일을 읽고 그 지시대로 작업해라"
 ```
 

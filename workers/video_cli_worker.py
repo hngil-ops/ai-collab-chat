@@ -27,6 +27,7 @@ import datetime as dt
 import glob
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -52,8 +53,13 @@ GIT_TIMEOUT = int(os.environ.get("GIT_TIMEOUT", "240"))
 LOCK_STALE_MIN = int(os.environ.get("LOCK_STALE_MIN", "30"))
 RELEASE_ENABLED = os.environ.get("VIDEO_RELEASE", "1") not in ("0", "false", "no")
 KEEP_API_KEYS = os.environ.get("VIDEO_KEEP_API_KEYS", "0") in ("1", "true", "yes")
-# 헤드리스 권한 모드. 버전에 따라 값이 다를 수 있다(claude --help 로 확인).
-CLAUDE_PERMISSION_MODE = os.environ.get("CLAUDE_PERMISSION_MODE", "dontAsk")
+# 헤드리스 권한 모드. dontAsk 는 Write 도구를 물어보지 않고 거부하므로 기본값을 bypassPermissions 로 둔다.
+# 버전에 따라 값이 다를 수 있다(claude --help 로 확인).
+CLAUDE_PERMISSION_MODE = os.environ.get("CLAUDE_PERMISSION_MODE", "bypassPermissions")
+
+# git user.name/email 이 비어 있는 PC(회사 PC 등)에서 쓸 기본 커밋 신원. 로컬 저장소 설정으로만 넣는다.
+GIT_IDENTITY_NAME = os.environ.get("VIDEO_GIT_USER_NAME", "antonio-worker")
+GIT_IDENTITY_EMAIL = os.environ.get("VIDEO_GIT_USER_EMAIL", "hngil-ops@users.noreply.github.com")
 
 STAGE_TODO = ("planning", "production")
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -450,6 +456,24 @@ def save_task(path: str, task: dict) -> None:
     write_json(path, task)
 
 
+def ensure_git_identity() -> None:
+    """user.name/email 이 비어 있으면 이 저장소에만 기본 신원을 넣는다(전역 설정은 건드리지 않는다)."""
+    rc, out = git(["config", "--get", "user.name"])
+    if rc != 0 or not out.strip():
+        rc2, out2 = git(["config", "--local", "user.name", GIT_IDENTITY_NAME])
+        if rc2 == 0:
+            log(f"  · git user.name 이 없어 로컬에 설정: {GIT_IDENTITY_NAME}")
+        else:
+            log(f"  ! git user.name 설정 실패: {out2[-200:]}")
+    rc, out = git(["config", "--get", "user.email"])
+    if rc != 0 or not out.strip():
+        rc2, out2 = git(["config", "--local", "user.email", GIT_IDENTITY_EMAIL])
+        if rc2 == 0:
+            log(f"  · git user.email 이 없어 로컬에 설정: {GIT_IDENTITY_EMAIL}")
+        else:
+            log(f"  ! git user.email 설정 실패: {out2[-200:]}")
+
+
 def commit_and_push(paths: list[str], message: str, no_push: bool = False) -> bool:
     existing = [p for p in paths if os.path.exists(os.path.join(REPO, p)) or os.path.isdir(os.path.join(REPO, p))]
     if not existing:
@@ -463,6 +487,7 @@ def commit_and_push(paths: list[str], message: str, no_push: bool = False) -> bo
     if rc == 0:
         log("  · 변경 없음(커밋 생략)")
         return False
+    ensure_git_identity()          # 신원 미설정 PC 에서 fatal: unable to auto-detect email address 방지
     rc, out = git(["commit", "-m", message])
     if rc != 0:
         log(f"  ! git commit 실패: {out[-300:]}")
@@ -480,6 +505,41 @@ def commit_and_push(paths: list[str], message: str, no_push: bool = False) -> bo
         git(["pull", "--rebase", "--autostash"])
     log("  ! 푸시를 마치지 못했습니다. 다음 바퀴에 다시 시도합니다.")
     return False
+
+
+def extract_plan_markdown(text: str) -> str:
+    """클로드가 파일을 쓰지 못하고 stdout 으로만 기획안을 냈을 때 본문만 뽑아낸다.
+
+    앞뒤 잡담이 있으면 `---` frontmatter 또는 `## 한 줄 컨셉` 부터 자른다.
+    """
+    body = (text or "").replace("\r\n", "\n").strip()
+    if not body:
+        return ""
+    fence = re.match(r"^```[A-Za-z]*\n(.*?)\n```$", body, re.S)   # ```markdown … ``` 로 감싼 경우
+    if fence:
+        body = fence.group(1).strip()
+    body = _trim_plan_tail(body)
+    concept = body.find("## 한 줄 컨셉")
+    if concept != -1:
+        if body.startswith("---"):
+            return body
+        head = body.rfind("\n---\n", 0, concept)   # frontmatter 블록 먼저 나오면 거기부터
+        return body[(head + 1) if head != -1 else concept:].strip()
+    if body.startswith("---"):
+        return body
+    lines = body.split("\n")                          # 마커가 없으면 머리말 잡담 줄을 걷어낸다
+    while lines and not lines[0].lstrip().startswith(("#", "---")):
+        lines.pop(0)
+    return "\n".join(lines).strip()
+
+
+def _trim_plan_tail(body: str) -> str:
+    """기획안 뒤에 붙은 잡담을 자른다. 마지막 줄 규약인 NEEDS_USER_DECISION 줄까지는 남긴다."""
+    lines = body.split("\n")
+    for i in range(len(lines) - 1, -1, -1):
+        if lines[i].strip().upper().startswith("NEEDS_USER_DECISION:"):
+            return "\n".join(lines[: i + 1]).strip()
+    return body
 
 
 def run_claude(task: dict, dry_run: bool) -> tuple[bool, str]:
@@ -501,7 +561,16 @@ def run_claude(task: dict, dry_run: bool) -> tuple[bool, str]:
     if rc != 0:
         return False, f"claude exit {rc}: {(err or out).strip()[-300:]}"
     if not os.path.exists(plan_path(tid)) or os.path.getsize(plan_path(tid)) < 400:
-        return False, "기획안 파일이 없거나 너무 짧습니다"
+        # 권한 모드 때문에 Write 가 막혀도 stdout 에 기획안이 남아 있으면 워커가 직접 저장한다.
+        salvaged = extract_plan_markdown(out)
+        have = os.path.getsize(plan_path(tid)) if os.path.exists(plan_path(tid)) else 0
+        if len(salvaged) >= 400 and len(salvaged.encode("utf-8")) > have:
+            if not salvaged.endswith("\n"):
+                salvaged += "\n"
+            write_text(plan_path(tid), salvaged)
+            log(f"  · 기획안 파일이 없거나 짧아 stdout 에서 복원했습니다 (이전 {have} bytes)")
+        else:
+            return False, "기획안 파일이 없거나 너무 짧습니다(stdout 복원도 400자 미만)"
     log(f"  ✓ 기획안: {rel(plan_path(tid))} ({os.path.getsize(plan_path(tid))} bytes)")
     return True, "ok"
 
