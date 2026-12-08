@@ -287,6 +287,7 @@ frontmatter(`agent: codex`, `stage: final`, `status: done|blocked|failed`) + 절
 | Claude Code 헤드리스 | `claude -p`(=`--print`), `--output-format text\|json`, `--permission-mode`(default/acceptEdits/plan/dontAsk/bypassPermissions/auto) | Claude Code CLI 문서·`claude --help` |
 | Codex 설치 | Windows `winget install openai.codex` 또는 `npm install -g @openai/codex` | learn.chatgpt.com/docs/codex/cli, openai/codex |
 | Codex 로그인 | `codex login`(ChatGPT 구독) 또는 `codex login --with-api-key` | learn.chatgpt.com/codex/auth |
+| Codex 요금 | ChatGPT 플랜(Free·Go·Plus·Pro·Business 등)에 포함, Plus부터 CLI 포함 | learn.chatgpt.com/docs/pricing |
 | Codex 비대화형 | `codex exec "<프롬프트>"`, 기본 read-only 샌드박스 → 편집은 `--sandbox workspace-write`, `--full-auto`는 제거됨 | learn.chatgpt.com/docs/non-interactive-mode |
 
 > 위 플래그는 버전에 따라 바뀝니다. `claude --help`, `codex exec --help`로 그 PC의 실제 값을 먼저 확인하세요.
