@@ -3,7 +3,7 @@ task_id: video-20261208-001
 agent: codex
 stage: blocked
 status: blocked
-finished_at: 2026-12-08T14:10:21+09:00
+finished_at: 2026-12-08T14:12:37+09:00
 needs_user_decision: true
 ---
 
