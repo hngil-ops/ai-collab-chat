@@ -90,12 +90,12 @@
     },
     "codex": {
       "role": "홍보국장",
-      "status": "pending",
-      "started_at": null,
-      "finished_at": null,
+      "status": "failed",
+      "started_at": "2026-12-08T14:09:09+09:00",
+      "finished_at": "2026-12-08T14:09:09+09:00",
       "report": null,
-      "attempts": 0,
-      "note": null
+      "attempts": 1,
+      "note": "codex exit 127: 명령을 찾을 수 없습니다: codex"
     },
     "pickle": {
       "role": "총괄·게시",
@@ -141,7 +141,13 @@
       "by": "claude",
       "stage": "production",
       "note": "기획안 작성 완료"
+    },
+    {
+      "at": "2026-12-08T14:09:09+09:00",
+      "by": "codex",
+      "stage": "production",
+      "note": "실패 1/2: codex exit 127: 명령을 찾을 수 없습니다: codex"
     }
   ],
-  "updated_at": "2026-12-08T13:35:32+09:00"
+  "updated_at": "2026-12-08T14:09:09+09:00"
 }
