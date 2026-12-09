@@ -68,12 +68,12 @@
     },
     "codex": {
       "role": "홍보국장",
-      "status": "pending",
-      "started_at": null,
-      "finished_at": null,
+      "status": "failed",
+      "started_at": "2026-12-09T17:55:30+09:00",
+      "finished_at": "2026-12-09T17:55:46+09:00",
       "report": null,
-      "attempts": 0,
-      "note": null
+      "attempts": 1,
+      "note": "codex exit 1: ), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM."
     },
     "pickle": {
       "role": "총괄·게시",
@@ -120,7 +120,13 @@
       "by": "claude",
       "stage": "production",
       "note": "기획안 작성 완료"
+    },
+    {
+      "at": "2026-12-09T17:55:46+09:00",
+      "by": "codex",
+      "stage": "production",
+      "note": "실패 1/2: codex exit 1: ), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explo"
     }
   ],
-  "updated_at": "2026-12-09T17:54:19+09:00"
+  "updated_at": "2026-12-09T17:55:30+09:00"
 }
