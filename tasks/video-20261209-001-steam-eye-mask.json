@@ -3,8 +3,8 @@
   "kind": "video",
   "created_at": "2026-12-09T18:40:00+09:00",
   "created_by": "pickle",
-  "stage": "planning",
-  "status": "pending",
+  "stage": "production",
+  "status": "in_progress",
   "priority": "normal",
   "title": "12/9 19:00 저녁 숏폼 — 일회용 스팀 온열 아이마스크 (기획 학습용 지시서)",
   "note_for_workers": "오늘(12/9) 19:00 완성본은 총괄(집사)이 사전 제작을 마쳤습니다. 이 지시서는 ① 전일 조회수 진단 ② 100만+ 터진 영상 학습 ③ 이번 회차 고도화 포인트를 기획안으로 받기 위한 것이며, 제작은 12/10 회차부터 반영합니다.",
@@ -57,13 +57,50 @@
     "공개 저장소이므로 실명·연락처·주소·계정 ID·쿠팡 파트너스 추적 코드 금지."
   ],
   "agents": {
-    "claude": { "role": "기획국장", "status": "pending", "started_at": null, "finished_at": null, "report": null, "attempts": 0, "note": null },
-    "codex": { "role": "홍보국장", "status": "waiting", "started_at": null, "finished_at": null, "report": null, "attempts": 0, "note": null },
-    "pickle": { "role": "총괄·게시", "status": "waiting", "started_at": null, "finished_at": null, "report": null, "attempts": 0, "note": null }
+    "claude": {
+      "role": "기획국장",
+      "status": "done",
+      "started_at": "2026-12-09T17:50:55+09:00",
+      "finished_at": "2026-12-09T17:54:19+09:00",
+      "report": null,
+      "attempts": 0,
+      "note": null
+    },
+    "codex": {
+      "role": "홍보국장",
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "attempts": 0,
+      "note": null
+    },
+    "pickle": {
+      "role": "총괄·게시",
+      "status": "waiting",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "attempts": 0,
+      "note": null
+    }
   },
-  "artifacts": { "plan": null, "video_dir": null, "files": [], "thumbnail": null, "copy": null, "release": null },
+  "artifacts": {
+    "plan": "reports/video-20261209-001_claude_plan.md",
+    "video_dir": null,
+    "files": [],
+    "thumbnail": null,
+    "copy": null,
+    "release": null
+  },
   "publish": {
-    "targets": ["youtube_shorts", "instagram_reels", "facebook_reels", "tiktok", "naver_clip"],
+    "targets": [
+      "youtube_shorts",
+      "instagram_reels",
+      "facebook_reels",
+      "tiktok",
+      "naver_clip"
+    ],
     "copy_file": null,
     "published_at": null,
     "links": {},
@@ -72,6 +109,18 @@
   "needs_user_decision": false,
   "deadline": "2026-12-10T19:00:00+09:00",
   "status_history": [
-    { "at": "2026-12-09T18:40:00+09:00", "by": "pickle", "stage": "planning", "note": "12/9 19:00 스팀 아이마스크 기획 학습용 지시 등록 (완성본은 총괄이 사전 제작 완료)" }
-  ]
+    {
+      "at": "2026-12-09T18:40:00+09:00",
+      "by": "pickle",
+      "stage": "planning",
+      "note": "12/9 19:00 스팀 아이마스크 기획 학습용 지시 등록 (완성본은 총괄이 사전 제작 완료)"
+    },
+    {
+      "at": "2026-12-09T17:54:19+09:00",
+      "by": "claude",
+      "stage": "production",
+      "note": "기획안 작성 완료"
+    }
+  ],
+  "updated_at": "2026-12-09T17:54:19+09:00"
 }
