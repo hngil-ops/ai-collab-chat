@@ -3,8 +3,8 @@
   "kind": "video",
   "created_at": "2026-12-09T18:40:00+09:00",
   "created_by": "pickle",
-  "stage": "production",
-  "status": "in_progress",
+  "stage": "blocked",
+  "status": "blocked",
   "priority": "normal",
   "title": "12/9 19:00 저녁 숏폼 — 일회용 스팀 온열 아이마스크 (기획 학습용 지시서)",
   "note_for_workers": "오늘(12/9) 19:00 완성본은 총괄(집사)이 사전 제작을 마쳤습니다. 이 지시서는 ① 전일 조회수 진단 ② 100만+ 터진 영상 학습 ③ 이번 회차 고도화 포인트를 기획안으로 받기 위한 것이며, 제작은 12/10 회차부터 반영합니다.",
@@ -68,12 +68,12 @@
     },
     "codex": {
       "role": "홍보국장",
-      "status": "failed",
+      "status": "blocked",
       "started_at": "2026-12-09T17:55:30+09:00",
-      "finished_at": "2026-12-09T17:55:46+09:00",
+      "finished_at": "2026-12-09T17:57:01+09:00",
       "report": null,
-      "attempts": 1,
-      "note": "codex exit 1: ), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM."
+      "attempts": 2,
+      "note": "2회 실패 — codex exit 1: ), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM."
     },
     "pickle": {
       "role": "총괄·게시",
@@ -106,7 +106,7 @@
     "links": {},
     "notice": "12/9부터 페이스북 페이지 '안또니오' 동시 게시 + 틱톡(@ant_onio_k_official) 업로드 추가. 공정위 고지는 고정/첫 댓글 맨 위 첫 줄, 틱톡은 AI 생성 콘텐츠 토글·상업적 콘텐츠 공개 ON."
   },
-  "needs_user_decision": false,
+  "needs_user_decision": true,
   "deadline": "2026-12-10T19:00:00+09:00",
   "status_history": [
     {
@@ -126,7 +126,19 @@
       "by": "codex",
       "stage": "production",
       "note": "실패 1/2: codex exit 1: ), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explo"
+    },
+    {
+      "at": "2026-12-09T17:57:01+09:00",
+      "by": "codex",
+      "stage": "production",
+      "note": "실패 2/2: codex exit 1: ), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explo"
+    },
+    {
+      "at": "2026-12-09T17:57:01+09:00",
+      "by": "codex",
+      "stage": "blocked",
+      "note": "2회 실패 — codex exit 1: ), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 10th, 2026 4:39 PM."
     }
   ],
-  "updated_at": "2026-12-09T17:55:30+09:00"
+  "updated_at": "2026-12-09T17:57:01+09:00"
 }
