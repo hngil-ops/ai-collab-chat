@@ -87,7 +87,18 @@ reports/{task_id}_codex_final.md     frontmatter(agent: codex, stage: final, sta
 - 숫자는 **실측값만**. 모르면 쓰지 않는다.
 - 마지막 줄은 질문 또는 저장 이유.
 
-## 7. 막혔을 때
+## 7. 롱폼 내레이션(TTS) — `edge-tts` (렌더 전 음성 만들기)
+
+롱폼은 내레이션 음성 길이가 곧 컷 길이입니다. 음성 없이 렌더부터 시작하지 않습니다.
+**상세 절차·오류 대응 표**: `docs/knowledge/longform-narration.md` / **자동화**: `scripts/longform_tts.py`
+
+1. `python -m edge_tts --version` 로 확인(없으면 `pip install edge-tts`). `edge-tts`가 PATH에 없으면 **`python -m edge_tts`** 로 실행(Windows `py -m edge_tts`).
+2. 보이스: `ko-KR-HyunsuMultilingualNeural`(다큐·해설형 남성) / `ko-KR-InJoonNeural` / `ko-KR-SunHiNeural`, `--rate=+10%`~`+15%`(`%` 필수).
+3. `scripts/longform_tts.py`가 문단별 mp3·srt 생성 → `timing.json`(문단별 시작/길이) → `voice.mp3` 이어붙이기 → `narration.srt` 오프셋 반영 → BGM 믹싱까지 합니다. 렌더는 `timing.json`의 초를 그대로 씬 배치에 쓰면 됩니다.
+4. 음량은 `loudnorm`(I=-14, TP≤-1.5) + `alimiter=limit=-2dB`, BGM `volume=0.08~0.10`, `amix`는 `normalize=0`. 최종 파일을 `loudnorm … print_format=json`으로 **재측정한 값**을 보고서 `## 점검`에 적습니다(실측값 없이 "음량 정상" 금지).
+5. 한글 경로·인코딩: 원고는 UTF-8 `.txt` + `--file`, 서브프로세스는 리스트 인자. `ffprobe`가 없으면 `ffmpeg -i`의 `Duration:`로 길이를 읽습니다(`imageio-ffmpeg`는 ffprobe 미포함).
+
+## 8. 막혔을 때
 
 - 기획안이 없거나 비어 있으면 **blocked**. 추측으로 만들지 않는다.
 - 자산·폰트·음원이 없으면 무료·자체 생성 수단으로 대체하고, 대체한 사실을 `## 한계·불확실`에 적는다.

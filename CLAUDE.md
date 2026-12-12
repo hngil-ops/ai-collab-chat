@@ -67,7 +67,8 @@
 | `## 벤치마크` | `docs/knowledge/01` §6(숏폼 설계 기준) · §7(추천 피드 가중치) |
 | `## 훅 3안` | `docs/knowledge/01` §5(훅 5종: 손해 회피·유형 비교·원인 반전·선택 강요·큐레이션) |
 | `## 씬 테이블` | `docs/knowledge/01` §6(1.2~2.5초 컷 리듬, 문제→시연→반전→마무리 4단) |
-| `## 자막·타이포 스펙` | `docs/knowledge/01` §6(줄당 9~13자, 화면당 22자, 안전 영역) |
+| `## 자막·타이포 스펙` | `docs/knowledge/01` §6(줄당 9~13자, 화면당 22자, 안전 영역) · `longform-narration` §3.4 |
+| `## 사운드·음량` | `docs/knowledge/longform-narration` §3.5(내레이션 실측 길이·BGM 0.08~0.10·loudnorm) |
 | `## 썸네일·첫 프레임` | `docs/knowledge/01` §2(클릭을 만드는 것은 첫 문장·썸네일) |
 | `## 채널별 카피` | `docs/knowledge/01` §4·§5·§11(채널 역할·훅·설득 문체) |
 | `## 리스크·금지사항` | `docs/knowledge/03` §2(대가성 표시·**AI 가상인물 표시**) · §0(사람에게 올릴 항목) |
@@ -87,7 +88,23 @@
 
 의심스러우면 `docs/knowledge/05` §2(품질 게이트)를 다시 본다: **"작성 완료"가 아니라 "검증 완료"**.
 
-## 7. 막혔을 때
+## 7. 롱폼 내레이션(TTS) — `edge-tts`
+
+유튜브 **롱폼**은 내레이션 음성이 있어야 컷 타이밍이 잡힙니다. "TTS 도구가 없다"로 멈추지 말고 아래 순서로 처리합니다.
+**상세 절차·오류 대응 표**: `docs/knowledge/longform-narration.md` / **자동화 스크립트**: `scripts/longform_tts.py`
+
+1. **먼저 확인**(설치 가정 금지): `python -m edge_tts --version` → 없으면 `pip install edge-tts`. `ffmpeg -version`.
+   `edge-tts` 명령이 PATH에 없으면(`'edge-tts' is not recognized`) **`python -m edge_tts`** 로 실행합니다. Windows는 `py -m edge_tts`.
+2. **한국어 보이스**(`python -m edge_tts -l` 실측 3종): `ko-KR-HyunsuMultilingualNeural`(다큐·해설형 남성, 기본 선택) / `ko-KR-InJoonNeural`(차분한 남성) / `ko-KR-SunHiNeural`(밝은 여성). 속도 `--rate=+10%`~`+15%`(`%` 필수).
+3. **문단 = 장면**으로 원고를 나눠 `.txt`(UTF-8)로 저장하고 `--file`로 넣습니다. 콘솔에 한글을 직접 넣거나 `shell=True`를 쓰면 Windows에서 깨집니다(리스트 인자로 호출).
+4. **길이는 실측**합니다: `ffprobe -v error -show_entries format=duration -of csv=p=0 seg_001.mp3`(ffprobe 없으면 `ffmpeg -i`의 `Duration:`). 측정값으로 씬 테이블 초를 채우고, 문단 사이 무음 0.3~0.4초를 둡니다.
+5. **자막**은 `--write-subtitles`가 문장 단위 SRT로 실제 타임라인을 줍니다. 문단을 이어 붙일 때 각 문단 시작 오프셋을 더합니다.
+6. **믹싱**: `loudnorm=I=-14:TP=-1.5` + `alimiter=limit=-2dB` + BGM `volume=0.08~0.10`, `amix`에는 `normalize=0`(빼면 내레이션이 작아짐).
+7. 한 번에 긴 원고(수천 자)를 넣으면 생성이 수 분 걸립니다. 문단 단위 호출이 기본입니다.
+
+기획안 `## 사운드·음량`·`## 씬 테이블`의 초는 **실측 길이**로 적고, 내레이션 원고는 `## 제작 스펙`에 문단별로 붙입니다. 음량 기준은 `PROTOCOL_VIDEO_PIPELINE.md` §5.2가 이깁니다.
+
+## 8. 막혔을 때
 
 - 기획안을 만들 수 없으면(지시 파일 없음·기획 불가·자료 부족) **지어내지 않고** `status: blocked`와 원인·필요한 것을 남긴다.
 - 규격과 지시가 충돌하면 **규격을 따르고**, 그 사실을 보고서 `## 리스크·금지사항` 또는 `## 한계`에 한 줄로 남긴다.
