@@ -12,6 +12,14 @@
 | 📥 지시 넣는 곳 | [tasks/](tasks/) (영상은 [video-template.json](tasks/video-template.json) 복사) |
 | 📤 보고서 쌓이는 곳 | [reports/](reports/) |
 | 🤖 1분 폴링 실행기 | [workers/README.md](workers/README.md) · [영상 워커 설치](workers/VIDEO_WORKER_SETUP.md) |
+| 📚 작업 지침 (AI가 자동으로 읽음) | [CLAUDE.md](CLAUDE.md) · [AGENTS.md](AGENTS.md) |
+| 🧠 핵심 지식 5종 (마케팅·판단·법령·경매·개발) | [docs/knowledge/](docs/knowledge/README.md) |
+
+## 📚 작업 전에 읽는 것
+
+클로드 코드(기획국장)는 [CLAUDE.md](CLAUDE.md), 코덱스(홍보국장)는 [AGENTS.md](AGENTS.md)를 따릅니다.
+두 문서는 기존 규격을 그대로 옮기고, 그 위에 **작업 시 참고할 핵심 지식**([docs/knowledge/](docs/knowledge/README.md))을 연결했습니다.
+지식은 참고이고, **규격이 우선**합니다.
 
 ## 🎬 영상은 3단으로 만든다
 
