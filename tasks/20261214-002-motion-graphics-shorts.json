@@ -8,23 +8,23 @@
     "gemini"
   ],
   "priority": "high",
-  "status": "pending",
+  "status": "done",
   "agents": {
     "gpt": {
-      "status": "waiting",
+      "status": "skipped",
       "started_at": null,
       "finished_at": null,
       "report": null,
       "retries": 0,
-      "note": null
+      "note": "18분 응답 없음(워커 미가동) — 집사가 자체 기획으로 확정, 영상 제작 완료"
     },
     "gemini": {
-      "status": "waiting",
+      "status": "skipped",
       "started_at": null,
       "finished_at": null,
       "report": null,
       "retries": 0,
-      "note": null
+      "note": "18분 응답 없음(워커 미가동) — 집사가 자체 기획으로 확정, 영상 제작 완료"
     }
   },
   "needs_user_decision": false,
@@ -72,6 +72,12 @@
       "by": "pickle",
       "stage": "pending",
       "note": "모션그래픽 쇼츠 2편 카피 요청. 3분 내 응답 없으면 자체 기획으로 진행."
+    },
+    {
+      "at": "2026-12-14T17:58:00+09:00",
+      "by": "pickle",
+      "status": "done",
+      "note": "2~3분 대기 규칙 초과(17:22 등록→17:50 무응답). 카피 자체 확정 후 2편 렌더 완료. 추후 응답 오면 카피만 교체 가능."
     }
   ]
 }
