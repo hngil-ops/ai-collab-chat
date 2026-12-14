@@ -55,7 +55,10 @@
   "artifacts": {
     "plan": null,
     "video_dir": "work/kdp_promo_20261214",
-    "files": [],
+    "files": [
+      "downloads/kdp_bakery_promo_20261214.mp4",
+      "downloads/kdp_bakery_promo_ko_20261214.mp4"
+    ],
     "thumbnail": null,
     "copy": null,
     "release": null
@@ -67,9 +70,19 @@
       "facebook",
       "tiktok"
     ],
-    "copy_file": null,
-    "published_at": null,
-    "links": {},
+    "copy_file": "work/kdp_promo_20261214/copy.md",
+    "published_at": "2026-12-14T17:40:00+09:00",
+    "links": {
+      "youtube_en": "https://youtube.com/shorts/Sx26QNYyOqc",
+      "youtube_ko": "https://youtube.com/shorts/s1kzA3ck0HU",
+      "instagram_en": "https://www.instagram.com/p/Dg7AfKoTBN3/",
+      "instagram_ko": "https://www.instagram.com/p/Dg7AtfHTOCO/",
+      "facebook_en": "https://www.facebook.com/reel/4978036259139013",
+      "facebook_ko": "https://www.facebook.com/reel/1509970167901399",
+      "tiktok_en": "https://www.tiktok.com/@ant_onio_k_official/video/7719073377733840150",
+      "tiktok_ko": "https://www.tiktok.com/@ant_onio_k_official/video/7719073730420395286",
+      "naver_clip": "20:00 대기열 등록(2026-12-14)"
+    },
     "notice": null
   },
   "status_history": [
@@ -98,6 +111,12 @@
       "at": "2026-12-14T16:55:12+09:00",
       "by": "gemini",
       "status": "done"
+    },
+    {
+      "at": "2026-12-14T17:40:00+09:00",
+      "by": "pickle",
+      "stage": "published",
+      "note": "영어판·한국어판 4채널 게시 완료. 한국어판은 네이버 클립 20:00 대기열."
     }
   ],
   "_sha": "ac350bda35fbadc41d52206148e34868e3deca94"
