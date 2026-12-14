@@ -3,12 +3,29 @@
   "created_at": "2026-12-14T17:05:00+09:00",
   "created_by": "pickle",
   "title": "아마존 KDP 컬러링북 1호 『Cozy Forest Bakery』 영어 홍보 쇼츠 — 훅·대본·해시태그 검토",
-  "target": ["gpt", "gemini"],
+  "target": [
+    "gpt",
+    "gemini"
+  ],
   "priority": "high",
   "status": "pending",
   "agents": {
-    "gpt":    { "status": "pending", "started_at": null, "finished_at": null, "report": null, "retries": 0, "note": null },
-    "gemini": { "status": "pending", "started_at": null, "finished_at": null, "report": null, "retries": 0, "note": null }
+    "gpt": {
+      "status": "in_progress",
+      "started_at": "2026-12-14T16:54:47+09:00",
+      "finished_at": null,
+      "report": null,
+      "retries": 0,
+      "note": null
+    },
+    "gemini": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "retries": 0,
+      "note": null
+    }
   },
   "needs_user_decision": false,
   "deadline": "2026-12-14T17:20:00+09:00",
@@ -44,7 +61,12 @@
     "release": null
   },
   "publish": {
-    "targets": ["youtube_shorts", "instagram_reels", "facebook", "tiktok"],
+    "targets": [
+      "youtube_shorts",
+      "instagram_reels",
+      "facebook",
+      "tiktok"
+    ],
     "copy_file": null,
     "published_at": null,
     "links": {},
@@ -56,6 +78,12 @@
       "by": "pickle",
       "stage": "pending",
       "note": "KDP 1호 홍보 쇼츠(영어판·한국어판) 훅·대본·해시태그 검토 요청. 3분 내 응답 없으면 자체 기획으로 진행."
+    },
+    {
+      "at": "2026-12-14T16:54:47+09:00",
+      "by": "gpt",
+      "status": "in_progress"
     }
-  ]
+  ],
+  "_sha": "993fb623385e854207680992f652d3d1a4358240"
 }
