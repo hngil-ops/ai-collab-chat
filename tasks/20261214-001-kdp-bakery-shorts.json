@@ -1,0 +1,61 @@
+{
+  "task_id": "20261214-001",
+  "created_at": "2026-12-14T17:05:00+09:00",
+  "created_by": "pickle",
+  "title": "아마존 KDP 컬러링북 1호 『Cozy Forest Bakery』 영어 홍보 쇼츠 — 훅·대본·해시태그 검토",
+  "target": ["gpt", "gemini"],
+  "priority": "high",
+  "status": "pending",
+  "agents": {
+    "gpt":    { "status": "pending", "started_at": null, "finished_at": null, "report": null, "retries": 0, "note": null },
+    "gemini": { "status": "pending", "started_at": null, "finished_at": null, "report": null, "retries": 0, "note": null }
+  },
+  "needs_user_decision": false,
+  "deadline": "2026-12-14T17:20:00+09:00",
+  "instruction": "아마존 KDP 페이퍼백 컬러링북 1호 Cozy Forest Bakery(ASIN B0HVTXKB5K, US $9.99, 8.5x11인치, 50도안, 저자 Heungil Kyoung, Bold & Easy Coloring Books 시리즈)의 영어 쇼츠(22~26초, 9:16, 유튜브 쇼츠·인스타 릴스·페이스북·틱톡 동시 게시)에 쓸 ① 훅 3안(0~4초, 첫 문장이 3초 안에 끝나고 소리 없이 자막만 봐도 이해되는 것) ② 24초 대본 5비트(비트별 영어 내레이션 1문장 + 화면에 띄울 영어 자막 2줄 이내, 단어 수 6~14자) ③ 영어 제목 3안 ④ 해시태크 10개를 만들어 reports/20261214-001_{agent}_final.md 한 파일로 제출하라. 타깃은 미국·영국 30~50대 성인 취미 컬러링 구매자. 영상 구성은 3컷: (1) 아침 햇살 드는 원목 책상에서 두껍고 굵은 선화 컬러링북을 펼치는 손 (2) 알코올 마카로 흑백 곰 제빵사·크루아상 도안을 따뜻한 파스텔로 칠하는 장면 (3) 색칠 끝난 페이지 옆에 라떼와 크루아상이 놓인 아늑한 데스크 엔딩. 마지막 3초는 실제 표지 이미지 엔딩카드에 'Cozy Forest Bakery · Amazon $9.99' 문구가 들어간다.",
+  "context": [
+    "1080x1920 세로, 22~26초, 30fps, 자막 필수, 소리 꺼도 이해되는 구성",
+    "자막은 안전영역(상단 280px·하단 360px·좌우 90px 여백) 안에만 들어가야 한다",
+    "책 이름·가격은 영상 안에서 마지막 엔딩카드에만 노출(중간 컷에서는 노출 금지)",
+    "검증되지 않은 효능·재질 주장 금지: 'no bleed-through', 'marker-proof paper' 같은 페이퍼 품질 주장은 쓰지 말 것(인쇄 용지 스펙 미확인). 'thick bold lines', '50 designs', '8.5x11', 'bold & easy'는 팩트로 사용 가능",
+    "AI 생성 영상이므로 유튜브·틱톡은 AI 생성 콘텐츠 라벨을 켠다. 대본에 'AI' 언급은 넣지 않는다",
+    "본인 출간물 홍보이므로 쿠팡 파트너스 고지 문구는 넣지 않는다",
+    "미국 아마존 쇼핑 검색 유입을 노리므로 해시태그는 영어 위주(#cozycoloring #boldandeasycoloring #coloringbook #amazonfinds #stressrelief #adultcoloring #coloringforadults #cozyart #coloringpages #giftideas 중에서 선별·보완)",
+    "한국어판도 같은 3컷으로 별도 제작하므로, 영어 대본은 미국 시청자 기준으로 자연스러운 구어체(contraction 사용)를 쓸 것",
+    "정답: 훅은 'bold lines / easy to color / cozy bakery' 축, 본문은 '50 designs + what you actually get', 마무리는 '10 minutes at the end of the day' 감성"
+  ],
+  "references": [
+    "https://www.amazon.com/dp/B0HVTXKB5K"
+  ],
+  "assets": {
+    "sources": [
+      "downloads/KDP_1호_표지_앞표지_미리보기.png (표지, 1047x1350)",
+      "downloads/KDP_1호_도안50_한눈에.jpg (50도안 한눈에, 3000x2250)",
+      "work/kdp_bakery/pages/ (개별 도안 PNG)"
+    ],
+    "music": "work/bgm_study_20261214/audio/cozy_winter_v1.mp3"
+  },
+  "artifacts": {
+    "plan": null,
+    "video_dir": "work/kdp_promo_20261214",
+    "files": [],
+    "thumbnail": null,
+    "copy": null,
+    "release": null
+  },
+  "publish": {
+    "targets": ["youtube_shorts", "instagram_reels", "facebook", "tiktok"],
+    "copy_file": null,
+    "published_at": null,
+    "links": {},
+    "notice": null
+  },
+  "status_history": [
+    {
+      "at": "2026-12-14T17:05:00+09:00",
+      "by": "pickle",
+      "stage": "pending",
+      "note": "KDP 1호 홍보 쇼츠(영어판·한국어판) 훅·대본·해시태그 검토 요청. 3분 내 응답 없으면 자체 기획으로 진행."
+    }
+  ]
+}
