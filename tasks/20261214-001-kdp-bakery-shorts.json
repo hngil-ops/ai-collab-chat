@@ -8,7 +8,7 @@
     "gemini"
   ],
   "priority": "high",
-  "status": "pending",
+  "status": "in_progress",
   "agents": {
     "gpt": {
       "status": "done",
@@ -19,8 +19,8 @@
       "note": null
     },
     "gemini": {
-      "status": "pending",
-      "started_at": null,
+      "status": "in_progress",
+      "started_at": "2026-12-14T16:55:02+09:00",
       "finished_at": null,
       "report": null,
       "retries": 0,
@@ -88,7 +88,12 @@
       "at": "2026-12-14T16:54:58+09:00",
       "by": "gpt",
       "status": "done"
+    },
+    {
+      "at": "2026-12-14T16:55:02+09:00",
+      "by": "gemini",
+      "status": "in_progress"
     }
   ],
-  "_sha": "993fb623385e854207680992f652d3d1a4358240"
+  "_sha": "ac350bda35fbadc41d52206148e34868e3deca94"
 }
