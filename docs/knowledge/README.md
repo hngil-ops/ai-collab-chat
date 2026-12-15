@@ -1,4 +1,4 @@
-# 📚 docs/knowledge — 작업 시 참고하는 핵심 지식 5종 + 영상 내레이션 1종
+# 📚 docs/knowledge — 작업 시 참고하는 핵심 지식 5종 + 영상 제작 2종(내레이션·모션 그래픽)
 
 이 폴더는 이 허브에서 일하는 AI(클로드 코드·코덱스)와 사람이 **작업 전에 30초로 훑는 원칙 모음**입니다.
 영상 기획·카피·문서·코드를 만들 때 "왜 이렇게 하는지"의 근거를 여기서 가져옵니다.
@@ -11,6 +11,7 @@
 | [04_real_estate_auction.md](04_real_estate_auction.md) | 말소기준권리·인수/소멸·임차인 3권리·배당·취득세·입찰 체크리스트 | 부동산·경매 물건을 검토·요약할 때 |
 | [05_coding_automation.md](05_coding_automation.md) | 미니앱 제약·반응형·상태 관리·Flask/SQLite·멱등성·OWASP·자동화·테스트·배포 | 코드·스크립트·자동화를 만들 때 |
 | [longform-narration.md](longform-narration.md) | 롱폼 내레이션(`edge-tts`) 설치·보이스·문단별 생성·길이 측정·자막 타임코드·BGM 믹싱·오류 대응 | 유튜브 롱폼 음성·자막·컷 타이밍을 잡을 때 (`scripts/longform_tts.py`) |
+| [06_remotion_motion_design.md](06_remotion_motion_design.md) | 모션 퀄리티 10대 규칙(비선형 이징·시차·5레이어·Ken Burns·HIT→hold·SFX 선행·2-pass loudnorm)·화면·리듬·검수 시트·Remotion 프로젝트 구조·참고 디자인/마케팅 스킬 | 모션 그래픽·숏폼을 만들거나 "AI 티 나고 싸구려로 보인다"는 피드백을 받았을 때, Remotion으로 렌더할 때 |
 
 ## 읽는 순서
 
@@ -18,6 +19,7 @@
 2. 영상 기획·카피: [01](01_marketing_psychology.md) → [02](02_strategy_judgment.md)
 3. 조사·제안·보고서: [02](02_strategy_judgment.md) → [01](01_marketing_psychology.md)
 4. 유튜브 롱폼 제작: [longform-narration.md](longform-narration.md) → [01](01_marketing_psychology.md)
+5. 숏폼·모션 그래픽 제작: [06](06_remotion_motion_design.md) §2(10대 규칙) → [01](01_marketing_psychology.md) §6 → [06](06_remotion_motion_design.md) §6(검수)
 
 ## 우선순위 (충돌할 때)
 

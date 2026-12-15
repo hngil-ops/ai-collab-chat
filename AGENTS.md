@@ -32,7 +32,7 @@
 2. `workers/prompts_video.md` §3 — 홍보국장 프롬프트·산출물·자체 점검표
 3. `reports/{task_id}_claude_plan.md` — 기획안. **없거나 비어 있으면 아무것도 만들지 말고 blocked로 보고한다.**
 4. `tasks/{task_id}.json` — 길이·포맷·금지사항·`assets.sources`
-5. `docs/knowledge/05` (코드·렌더 기준), `docs/knowledge/01` §6 (숏폼 설계 기준)
+5. `docs/knowledge/05` (코드·렌더 기준), `docs/knowledge/01` §6 (숏폼 설계 기준), **`docs/knowledge/06` (모션 퀄리티 10대 규칙·Remotion·검수 시트)**
 
 ## 3. 산출물 (규격 그대로)
 
@@ -62,8 +62,13 @@ reports/{task_id}_codex_final.md     frontmatter(agent: codex, stage: final, sta
 | 음량 | I=-14 LUFS 근처, 피크 -1.5dB 이하, 시작 0.3초 무음 | loudnorm 측정 로그 |
 | 용량 | 30초 기준 8~15MB(유튜브) / 4~8MB(720p) | 파일 크기 |
 | 금지 | 워터마크·제품명·가격·로고 노출 없음 | 프레임 확인 |
+| 모션 | 등속 이동 0건·등장 2~3속성+시차·정지 이미지 Ken Burns·5레이어 | 추출 프레임과 렌더 코드 양쪽 확인 (`docs/knowledge/06` §2) |
+| 검수 시트 | 컷 전후 + 장면 끝 프레임을 뽑아 육안 확인한 기록 | 검수 파일 경로를 `## 점검`에 적기 |
 
 - 안전 영역(1080×1920): 상단 280px·하단 440px 비움, 좌우 90px 여백. → `docs/knowledge/01` §6
+- **모션 품질 하한선**(→ `docs/knowledge/06` §2): ①등속 이동 금지(모든 보간 clamp) ②등장은 `opacity+translate+scale` 2~3속성 ③요소별 3~6프레임 시차 ④퇴장은 입장보다 빠르게 ⑤장면마다 5레이어(배경 메시→에셋→타이포→그레이드→그레인·비네트) ⑥정지 이미지 Ken Burns(화면 흔들림 금지) ⑦HIT→15~20프레임 hold→build ⑧효과음은 화면보다 2~3프레임 먼저 ⑨음량은 2-pass `loudnorm` ⑩렌더→프레임 추출→육안→수정
+- **참고 스킬값과 다른 값은 규격이 이긴다**: Remotion 마스터는 `--crf 16`으로 뽑고 **배포본은 규격 CRF 18~20으로 재인코딩**, 트루피크는 **−1.5 dB**, BGM은 **0.08~0.10**(`06` §7 표).
+- **Remotion 프로젝트 구조·렌더 명령·Chromium 대체 옵션·한글 폰트 함정** → `docs/knowledge/06` §5
 - 기획안의 `assets.sources`에 실물 경로가 있으면 **반드시 그 소스를 활용**한다(외부 유료 자산·워터마크 금지).
 
 ## 5. 코드 기준 (스크립트·도구를 만들 때)
