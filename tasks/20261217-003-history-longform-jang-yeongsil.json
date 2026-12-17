@@ -11,8 +11,8 @@
   "status": "pending",
   "agents": {
     "gpt": {
-      "status": "pending",
-      "started_at": null,
+      "status": "in_progress",
+      "started_at": "2026-12-17T10:53:25+09:00",
       "finished_at": null,
       "report": null,
       "retries": 0,
@@ -56,6 +56,12 @@
       "by": "pickle",
       "status": "pending",
       "note": "롱폼 스튜디오 첫 테스트 대본 — 장영실"
+    },
+    {
+      "at": "2026-12-17T10:53:25+09:00",
+      "by": "gpt",
+      "status": "in_progress"
     }
-  ]
+  ],
+  "_sha": "32097932f9eb35bbc8d0d08bb0e0743ac8d910fc"
 }
