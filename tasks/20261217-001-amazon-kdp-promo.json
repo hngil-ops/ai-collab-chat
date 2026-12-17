@@ -1,0 +1,37 @@
+{
+  "task_id": "20261217-001",
+  "created_at": "2026-12-17T10:30:00+09:00",
+  "created_by": "pickle",
+  "title": "아마존 KDP 상품(컬러링북·전자책) 홍보·구매 전환 실행안",
+  "target": ["gpt", "gemini"],
+  "priority": "high",
+  "status": "pending",
+  "agents": {
+    "gpt": { "status": "pending", "started_at": null, "finished_at": null, "report": null, "retries": 0, "note": null },
+    "gemini": { "status": "pending", "started_at": null, "finished_at": null, "report": null, "retries": 0, "note": null }
+  },
+  "needs_user_decision": false,
+  "deadline": null,
+  "instruction": "1인 AI 운영자가 아마존 KDP에 올린 상품의 홍보·판매 증대 실행안을 두 관점에서 구체적으로 제시하라. ① 운영 중인 유튜브 5개 채널과 KDP 상품을 실제 구매로 연결할 현실적 방안 — 특히 한국어 국내 시청자와 영어권 아마존 구매자 사이의 타깃 차이를 어떻게 넘을지(영상 유형, 설명란·고정댓글 링크 구조, 시리즈화, CTA 문구, 상품 페이지로 보내는 경로)를 실행 단위로 설계하라. ② 유튜브 외에 영어권 아마존 구매자를 직접 데려올 판로(Pinterest, TikTok 영어 계정, Reddit, Amazon A+ 콘텐츠, KDP 무료 도서 프로모션, 이메일·리드마그넷 퍼널 등) 중 1인 운영자가 자동화·저투입으로 실제 효율이 나는 것 2~3개를 근거와 함께 고르고, 무엇을 얼마나 어떤 순서로 할지 4주 주간 실행 플랜으로 정리하라. 유료 광고는 최소화하고 KDP 정책(리뷰 대가 제공 금지, 무료 프로모션 5일/90일 규칙 등)을 지키는 전제로 답하라.",
+  "context": [
+    "KDP 상품: 페이퍼백 컬러링북 'Cozy Forest Bakery'(ASIN B0HVTXKB5K, 'Bold & Easy Coloring Books' 시리즈 1호), 매주 토요일 새 컬러링북 1편 출간 예정",
+    "킨들 전자책 4종: 'Kitty, Banana, Peekaboo!'(아이 그림책), 'Shopping Shorts with an AI Assistant', 'The One-Person AI Assistant', 'Pickle in Practice'",
+    "유튜브 채널: '오늘의 생활꿀템'(생활·쇼핑 숏폼), '밤에 듣는 한국사 야사'(롱폼 내레이션), '오늘의 썰·스토리'(스토리 숏폼), '색칠동화 콩콩'(컬러링·동화 롱폼, KDP 연계), 'Cultura Coreana'(영어권 대상 한국 문화)",
+    "제약: 1인 운영, 하루 작업 시간 제한, 자동화 우선, 유료 광고·API 예산 최소, 기존 영상의 자막·내레이션을 영어판으로 재활용 가능",
+    "기존 보유 채널: 네이버 블로그·티스토리·인스타그램·스레드·틱톡(한국어 위주), 영어권 전용 계정은 아직 없음"
+  ],
+  "deliverable": {
+    "format": "markdown",
+    "sections": [
+      "① 유튜브→KDP 전환 설계(채널별 역할·영상 유형·CTA·링크 구조·시리즈화)",
+      "② 해외 직접 유입 채널 2~3개 비교표(난이도·주당 소요시간·자동화 가능성·기대 효과·근거)",
+      "4주 주간 실행 플랜(주차별 할 일·지표)",
+      "KDP 정책 리스크와 피해야 할 것",
+      "오늘 바로 할 수 있는 3가지"
+    ]
+  },
+  "issue_number": null,
+  "status_history": [
+    { "at": "2026-12-17T10:30:00+09:00", "by": "pickle", "status": "pending", "note": "아마존 KDP 상품 홍보 안건 — 홍보국장 의견 수합용" }
+  ]
+}
