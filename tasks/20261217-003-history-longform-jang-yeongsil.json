@@ -11,10 +11,10 @@
   "status": "pending",
   "agents": {
     "gpt": {
-      "status": "in_progress",
+      "status": "done",
       "started_at": "2026-12-17T10:53:25+09:00",
-      "finished_at": null,
-      "report": null,
+      "finished_at": "2026-12-17T10:53:57+09:00",
+      "report": "reports/20261217-003_gpt_final.md",
       "retries": 0,
       "note": null
     },
@@ -61,6 +61,11 @@
       "at": "2026-12-17T10:53:25+09:00",
       "by": "gpt",
       "status": "in_progress"
+    },
+    {
+      "at": "2026-12-17T10:53:57+09:00",
+      "by": "gpt",
+      "status": "done"
     }
   ],
   "_sha": "32097932f9eb35bbc8d0d08bb0e0743ac8d910fc"
