@@ -3,12 +3,29 @@
   "created_at": "2026-12-17T10:55:00+09:00",
   "created_by": "pickle",
   "title": "영어 전용 컬러링 유튜브 채널 'Cozy Forest Coloring' 운영 기획안",
-  "target": ["gpt", "gemini"],
+  "target": [
+    "gpt",
+    "gemini"
+  ],
   "priority": "high",
   "status": "pending",
   "agents": {
-    "gpt": { "status": "pending", "started_at": null, "finished_at": null, "report": null, "retries": 0, "note": null },
-    "gemini": { "status": "pending", "started_at": null, "finished_at": null, "report": null, "retries": 0, "note": null }
+    "gpt": {
+      "status": "in_progress",
+      "started_at": "2026-12-17T10:49:28+09:00",
+      "finished_at": null,
+      "report": null,
+      "retries": 0,
+      "note": null
+    },
+    "gemini": {
+      "status": "pending",
+      "started_at": null,
+      "finished_at": null,
+      "report": null,
+      "retries": 0,
+      "note": null
+    }
   },
   "needs_user_decision": false,
   "deadline": null,
@@ -35,6 +52,17 @@
   },
   "issue_number": null,
   "status_history": [
-    { "at": "2026-12-17T10:55:00+09:00", "by": "pickle", "status": "pending", "note": "영어 전용 컬러링 채널 운영 기획 — GPT·Gemini 의견 수합" }
-  ]
+    {
+      "at": "2026-12-17T10:55:00+09:00",
+      "by": "pickle",
+      "status": "pending",
+      "note": "영어 전용 컬러링 채널 운영 기획 — GPT·Gemini 의견 수합"
+    },
+    {
+      "at": "2026-12-17T10:49:28+09:00",
+      "by": "gpt",
+      "status": "in_progress"
+    }
+  ],
+  "_sha": "fb4113c30b3eea9bac68a08ad7b702d93dc34f42"
 }
